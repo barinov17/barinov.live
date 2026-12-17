@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en" class="listpage">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131218">
+<title>Aleksandr Barinov — real estate & urban planning</title>
+<meta name="description" content="Aleksandr Barinov — real estate professional and urban planner. Development concepts, masterplans and proptech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #22262E;
+    --ink: #E9EAEE;
+    --muted: #9198A6;
+    --hair: #343944;
+    --accent: #EF4F7B;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* один шрифт, два начертания, четыре кегля: 13 / 15 / 17 / до 30 */
+    --small: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  p, h1, h2, h3, ul { margin: 0; padding: 0; font: inherit; list-style: none; }
+  b, h1, h3 { font-weight: 500; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .muted { color: var(--muted); }
+
+  /* две зоны: тёмная — имя и текущий проект, чуть светлее — прошлые проекты и контакты */
+  .zone { background: var(--paper); color: var(--ink); padding: 48px clamp(16px, 2.5vw, 28px) 40px; }
+  .zone.top { position: relative; padding-top: clamp(24px, 4vw, 48px); padding-bottom: 48px; }
+  /* переключатель версии страницы — справа вверху */
+  .alt { position: absolute; top: clamp(24px, 4vw, 48px); right: clamp(16px, 2.5vw, 28px); padding: 4px 10px; border: 1px solid var(--muted); color: var(--muted); font-size: var(--small); text-decoration: none; }
+  .alt:hover { border-color: var(--accent); }
+
+  /* одна сетка на всю страницу: пустая узкая колонка-отступ + колонка текста */
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  /* каждый блок: подпись слева, содержимое правее */
+  /* одна ширина колонки на всю страницу: верхний блок, Now и Past заканчиваются на одной вертикали */
+  section { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+  section > :not(h2) { grid-column: 2; max-width: 480px; }
+  .sheet > p { padding-left: 116px; }
+  /* моноширинный — только для служебного: имя, кнопка, ссылки, подвал */
+  h2, .more, .site, .cal, .sheet > p { font-size: var(--small); }
+  h2 { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .cal { margin-top: 28px; }
+
+  /* верхний блок: один крупный узкий набор, имя + фраза с выделенными словами */
+  /* имя — заголовок, фраза — отдельный абзац на ступень ниже, с отбивкой */
+  .me { max-width: 596px; padding: clamp(8px, 2vw, 24px) 0 8px; }
+  .me h1 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 18px; }
+  .me p { font-size: 17px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .me p b { color: var(--ink); font-weight: inherit; }
+  .me p em { color: var(--accent); font-style: normal; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 24px; max-width: none; }
+
+  .case + .case { margin-top: 26px; }
+  /* основной проект: рамка, описание открыто, ссылка на сайт */
+  .case.main .content { padding-bottom: 0; }
+  /* текущий проект: шире остального и на чуть более светлой подложке */
+  .site { display: inline-block; margin-top: 10px; }
+  .case h3, dialog h3 { color: var(--accent); font-size: 17px; line-height: 1.3; margin-bottom: 2px; }
+  .more { display: inline-block; margin: 6px 0 0; padding: 0; border: 0; background: none; font-family: inherit; color: var(--muted); cursor: pointer; }
+  .more::after { content: " ↓"; }
+  .more[aria-expanded="true"]::after { content: " ↑"; }
+  .more:hover { color: #8FB3D1; }
+  .content { padding: 10px 0 6px; color: var(--muted); font-size: var(--small); line-height: 1.5; }
+  .js .content { display: none; }
+  .js .content.open { display: block; }
+  .content p + p, .content ul + p, .content p + ul { margin-top: 1em; }
+  .content li { padding-left: 1.2em; position: relative; }
+  .content li + li { margin-top: .35em; }
+  .content li::before { content: "–"; position: absolute; left: 0; }
+
+  /* окно Details: светлое; картинка, название, параметры, текст */
+  [hidden] { display: none !important; }
+  dialog { width: min(600px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; --ink: #16171A; --muted: #6E6D68; --hair: #D6D4CD; --accent: #D81E5B; background: #F1F0EC; color: var(--ink); overflow: auto; }
+  dialog::backdrop { background: rgba(8, 10, 15, 0.74); }
+  .d-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .d-ph { display: grid; place-items: center; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, #E4E2DC 0 14px, #DCDAD3 14px 28px); font-size: var(--small); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .d-in { padding: 22px 28px 28px; }
+  .d-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .d-close { flex: none; padding: 0; border: 0; background: none; font-family: inherit; font-size: var(--small); color: var(--muted); cursor: pointer; }
+  .d-close:hover { color: var(--ink); }
+  .d-meta { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 28px; margin: 20px 0 0; }
+  .d-meta dt { font-size: var(--small); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; align-self: baseline; }
+  .d-meta dd { margin: 0; }
+  .d-text { padding: 20px 0 0; color: var(--ink); font-size: 15px; line-height: 1.55; }
+  @media (max-width: 720px) { .d-in { padding: 18px 18px 22px; } }
+
+  .cal .calendly-inline-widget { min-width: 280px; height: 680px; border: 1px solid var(--hair); margin-top: 12px; }
+
+  /* фон-анимация: холст под содержимым, зоны полупрозрачные */
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  /* на широком экране линии под текстом слева приглушены */
+  main { position: relative; z-index: 1; }
+  .zone { background: transparent; }
+
+  @media (max-width: 720px) {
+    .sheet { row-gap: 40px; }
+    section { grid-template-columns: minmax(0, 1fr); }
+    section > :not(h2) { grid-column: 1; }
+    section > h2 { margin-bottom: 12px; }
+    .sheet > p { padding-left: 0; }
+  }
+
+  /* гротеск вместо моноширинного: кегли на ступень крупнее */
+  body { font-size: 16.5px; line-height: 1.5; }
+  .me { max-width: 720px; }
+  .me h1 { font-size: 16.5px; line-height: 1.4; letter-spacing: 0; margin-bottom: 14px; }
+  .me p { font-size: clamp(23px, 2.5vw, 31px); line-height: 1.26; letter-spacing: -0.015em; }
+  .case h3, dialog h3 { font-size: 19.5px; }
+  h2 { letter-spacing: 0.06em; }
+  .d-text { font-size: 16px; }
+
+  .case .content { font-size: 15px; line-height: 1.55; max-width: 34em; }
+  .case .content a:hover { color: var(--accent); }
+
+  /* ——— Фон: зернистый градиент ———
+     Несколько размытых цветных пятен в правой верхней части экрана медленно плывут;
+     поверх лежит зерно. Слева, под текстом, фон затемнён. */
+  body { background: #131218; }
+  .grad { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #131218; }
+  .grad i { position: absolute; display: block; border-radius: 50%; filter: blur(70px); }
+  .grad .b1 { width: 62vw; height: 40vw; left: 46%; top: -24vw; background: radial-gradient(closest-side, #F0844A, rgba(240,132,74,0)); opacity: .95; }
+  .grad .b2 { width: 44vw; height: 22vw; left: 30%; top: -8vw; background: radial-gradient(closest-side, #F3C3A6, rgba(243,195,166,0)); opacity: .8; }
+  .grad .b3 { width: 70vw; height: 26vw; left: 42%; top: 9vw; background: radial-gradient(closest-side, #1E88AC, rgba(30,136,172,0)); opacity: .9; }
+  .grad .b4 { width: 56vw; height: 30vw; left: 18%; top: 22vw; background: radial-gradient(closest-side, #5E3D80, rgba(94,61,128,0)); opacity: .55; }
+  .grad .b5 { width: 80vw; height: 30vw; left: 30%; top: 62vh; background: radial-gradient(closest-side, #4A2328, rgba(74,35,40,0)); opacity: .5; }
+  .grad .shade { position: absolute; inset: 0; background: linear-gradient(to right, rgba(19,18,24,.9), rgba(19,18,24,.55) 34%, rgba(19,18,24,0) 62%); }
+  .grad .grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%201.1%20-0.15'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E"); background-size: 220px 220px; opacity: .3; mix-blend-mode: overlay; }
+  @media (max-width: 720px) {
+    .grad i { filter: blur(44px); }
+    .grad .b1 { width: 120vw; height: 80vw; left: 20%; top: -52vw; }
+    .grad .b2 { width: 90vw; height: 44vw; left: -10%; top: -22vw; }
+    .grad .b3 { width: 140vw; height: 50vw; left: 10%; top: 6vw; }
+    .grad .b4 { width: 110vw; height: 60vw; left: -20%; top: 40vw; }
+    .grad .shade { background: linear-gradient(to bottom, rgba(19,18,24,.45), rgba(19,18,24,.3) 50%, rgba(19,18,24,.1)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .grad i { animation: none; } }
+
+  /* ——— Цвета страницы под градиент ———
+     Тёплый почти-чёрный с лиловым подтоном, тёплый белый, серо-лиловый для второстепенного.
+     Акцент — персиковый из верхнего пятна; при наведении — бирюзовый из среднего. */
+  :root { --paper: #131218; --ink: #F3EEE8; --muted: #A69DA8; --hair: #322D3A; --accent: #F4A982; }
+  a:hover { color: #7CC6DC; }
+  .more:hover { color: #7CC6DC; }
+  .case .content a:hover { color: #7CC6DC; }
+  ::selection { background: #F4A982; color: #131218; }
+
+  /* ——— Подписи разделов как разделители ———
+     Мелкое слово слева, от середины его высоты вправо идёт тонкая линия на всю ширину колонки.
+     Содержимое раздела стоит под разделителем, от левого края. */
+  section { display: block; max-width: 560px; }
+  section > :not(h2) { max-width: none; }
+  section > h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 28px; font-size: 10px; line-height: 1; letter-spacing: 0.16em; color: var(--muted); }
+  .me { max-width: 560px; }
+  .sheet { row-gap: 56px; }
+  .sheet > p { padding-left: 0; }
+
+  /* ——— Иконки у названий проектов: Lucide (lucide.dev), лицензия ISC; кубик Рубика — Hugeicons, MIT ——— */
+  .case h3 { display: flex; align-items: center; gap: 10px; }
+  .ico { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* ——— Текущий проект — карточка: тонкая рамка, едва заметная заливка, скруглённые углы ——— */
+  .case.main .site { margin-top: 22px; }
+
+  /* ——— Контакты: мелкие ссылки с логотипами сервисов (Simple Icons, CC0) ——— */
+  .links { gap: 10px 22px; font-size: 13px; line-height: 1.4; }
+  .links a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+  .logo { flex: none; width: 14px; height: 14px; fill: #fff; }
+
+  /* ——— Динамика градиента ———
+     Оттенок всей композиции медленно уходит то в тёплую, то в холодную сторону;
+     пятна мягко тянутся за курсором, каждое на свою глубину. */
+  @media (prefers-reduced-motion: reduce) { .grad { animation: none; } }
+
+
+  /* список партнёров в описании проекта */
+  .content .p(tune|lab|debug)el { margin-top: 1.1em; }
+  .content .plabel + ul { margin-top: .35em; }
+
+  /* ——— Табы версий страницы, справа вверху ——— */
+  .tabs { position: absolute; top: 6px; right: clamp(16px, 2.5vw, 28px); z-index: 2; display: flex; gap: 14px; margin-top: 0; font-size: 10px; line-height: 2.4; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tabs a { color: var(--muted); text-decoration: none; }
+  .tabs a[aria-current] { color: var(--ink); border-bottom: 1px solid currentColor; }
+
+  /* ——— Tune (?tune): панель с бегунками слева внизу — базовая сцена и изображения кейсов ——— */
+  .dbg { position: fixed; left: 14px; bottom: 14px; z-index: 20; width: 318px; max-height: calc(100vh - 28px); overflow: auto; padding: 12px 14px 12px; border-radius: 12px; background: rgba(19, 18, 24, .9); border: 1px solid rgba(243, 238, 232, .14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 11.5px; line-height: 1.35; color: var(--ink); }
+  .dbg b { font-weight: 500; }
+  .dbg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .dbg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .dbg button { font: inherit; color: var(--muted); background: rgba(243, 238, 232, .07); border: 0; border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .dbg button:hover { color: var(--ink); }
+  .dbg button[aria-pressed="true"] { color: #131218; background: var(--accent); }
+  .dbg label { display: grid; grid-template-columns: 1fr 44px; column-gap: 8px; align-items: center; margin-bottom: 5px; color: var(--muted); }
+  .dbg label span { grid-column: 1; }
+  .dbg label output { grid-column: 2; grid-row: 1; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dbg input[type=range] { grid-column: 1 / -1; width: 100%; margin: 1px 0 0; accent-color: var(--accent); }
+  .dbg h4 { margin: 10px 0 6px; font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .dbg-foot { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 8px; }
+  .dbg textarea { display: block; width: 100%; height: 74px; resize: vertical; font: 10.5px/1.4 ui-monospace, Consolas, monospace; color: var(--ink); background: rgba(0, 0, 0, .3); border: 1px solid rgba(243, 238, 232, .12); border-radius: 6px; padding: 6px; }
+  .dbg-hint { color: var(--muted); margin-bottom: 8px; }
+  .dbg.folded > :not(.dbg-head) { display: none; }
+  body.debug .case.pick { cursor: pointer; }
+  body.debug .case.pinned h3::after { content: "закреплено"; margin-left: 10px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7CC6DC; }
+
+  /* ——— Проекты: иконка висит слева, весь текст проекта стоит на одной вертикали правее неё ——— */
+  .case h3 { gap: 14px; margin-bottom: 5px; }
+  .case > .more { margin-top: 9px; }
+  .case + .case { margin-top: 30px; }
+  .case .content { padding-top: 14px; }
+
+  /* ——— Верхний блок по образцу резюме: крупное жирное имя в две строки, под ним роль и короткая
+     фраза; справа вверху — блок контактов под тонкой линией ——— */
+  .me { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; max-width: none; padding: 8px 0 28px; }
+  .me h1 { grid-column: 1; font-size: clamp(42px, 5.4vw, 72px); line-height: .98; font-weight: 600; letter-spacing: -0.035em; margin: 0 0 clamp(18px, 2.2vw, 30px) -0.04em; }
+  .me .role { grid-column: 1; font-size: 19px; line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); margin-bottom: clamp(22px, 3vw, 40px); }
+  .me .sum { grid-column: 1; max-width: 25em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.32; letter-spacing: -0.012em; color: #CFC8C9; text-wrap: pretty; }
+  @media (max-width: 720px) {
+    .me { grid-template-columns: minmax(0, 1fr); padding-top: 22px; }
+  }
+
+  /* ——— Роль под именем — акцентным цветом ——— */
+  .me .role { color: var(--accent); }
+  .me .sum { max-width: 27em; }
+
+  /* ——— Имя чуть меньше и всегда в одну строку; роль и описание идут следом с небольшими отступами ——— */
+  .me h1 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.05; white-space: nowrap; margin-bottom: 12px; }
+  .me .role { margin-bottom: 14px; }
+
+  /* ——— Роль курсивом сразу под именем; описание ниже с большим отступом, ключевые слова выделены цветом ——— */
+  .me h1 { margin-bottom: 6px; }
+  .me .role { margin-bottom: clamp(34px, 4.4vw, 60px); }
+  .me .sum { color: var(--muted); }
+  .me .sum b { color: var(--ink); font-weight: inherit; }
+  .me .sum em { color: var(--accent); font-style: normal; }
+
+  /* ——— Роль и описание — одна фраза под именем ——— */
+  .me h1 { margin-bottom: clamp(14px, 1.6vw, 20px); }
+
+
+  /* ——— Градиент неподвижен: пятна стоят в среднем положении прежней анимации. Движения на странице
+     хватает от точек, а плавающие размытые пятна с меняющимся оттенком были самой тяжёлой частью фона. ——— */
+  .grad { filter: saturate(1.12); }
+  .grad .b1 { transform: translate(1vw, 2vw) rotate(-11deg) scale(1.04); }
+  .grad .b2 { transform: translate(-1vw, -1vw) rotate(-14deg); }
+  .grad .b3 { transform: translate(-1.5vw, 0) rotate(-10deg) scale(1.06); }
+  .grad .b4 { transform: translate(-1vw, 1vw) rotate(-10deg) scale(1.02); }
+  .grad .b5 { transform: translate(-1vw, -1vw) rotate(-14deg); }
+
+  /* ——— Больше поле слева; прошлые проекты — более узкой колонкой ——— */
+  .zone { padding-left: clamp(22px, 6.5vw, 104px); }
+  .zone.past .case { max-width: 484px; }
+  /* текстовые блоки на 10% шире */
+  section { max-width: 616px; }
+  .me .sum { max-width: 30em; }
+  /* подзаголовки прошлых проектов — узкой колонкой, раскрывающиеся описания — на всю ширину карточки */
+  .zone.past .case > p { max-width: 400px; }
+
+  /* ——— Страница «scroll»: полноэкранные шаги — About, по одному на проект и контакты в конце. Текст слева
+     прямо по фону, справа точки собираются в сцену текущего шага; переход — прокруткой или точками справа. ——— */
+  html.listpage { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  main.list { display: none; }
+  .steps section.slide { position: relative; z-index: 1; display: flex; align-items: flex-start; box-sizing: border-box; max-width: none; min-height: 100vh; min-height: 100svh; padding: clamp(64px, 11vh, 112px) clamp(22px, 6.5vw, 104px) 56px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .steps section.slide.first { align-items: center; padding-top: 70px; }
+  .steps .pg { width: min(470px, 100%); max-width: none; }
+  .steps .first .pg { width: min(720px, 100%); }
+  .steps .pg > * { grid-column: auto; max-width: none; }
+  /* первая страница: крупное имя и крупное описание */
+  .steps h1 { margin: 0 0 clamp(14px, 1.6vw, 22px); font-size: clamp(34px, 3.5vw, 50px); line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); white-space: normal; }
+  .steps .sum { max-width: 27em; margin: 0; font-size: clamp(18px, 1.5vw, 21.5px); line-height: 1.34; letter-spacing: -0.012em; color: var(--muted); text-wrap: pretty; }
+  .steps .sum b { color: var(--ink); font-weight: inherit; }
+  .steps .sum em { color: var(--accent); font-style: normal; }
+  /* кнопка «Contacts» под описанием: лёгкий контур; на телефоне вместо неё — такая же внизу слева */
+  .steps .cbtn { display: inline-block; margin-top: clamp(22px, 2.4vw, 32px); padding: 9px 20px; border: 1px solid rgba(243, 238, 232, .3); border-radius: 999px; font-size: clamp(14px, 1.05vw, 15.5px); line-height: 1.2; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s; }
+  .steps .cbtn:hover { border-color: #7CC6DC; color: #7CC6DC; }
+  .steps .pp.mob { display: none; }
+  /* страницы проектов */
+  .steps h1.pt { margin: 0 0 14px; font-size: clamp(25px, 2.25vw, 33px); line-height: 1.1; font-weight: 500; letter-spacing: -0.022em; color: var(--accent); }
+  .steps .sub { margin: 0 0 16px; font-size: clamp(16px, 1.2vw, 17.5px); line-height: 1.32; letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+  .steps .body { font-size: clamp(14px, 1vw, 15px); line-height: 1.58; color: #A39BA5; }
+  .steps .body p { margin: 0; max-width: none; }
+  .steps .body p + p, .steps .body ul + p, .steps .body p + ul { margin-top: .75em; }
+  .steps .body ul { display: block; margin: 0; padding: 0 0 0 1.25em; max-width: none; list-style: disc outside; }
+  .steps .body li { display: list-item; margin: .35em 0; padding: 0; }
+  .steps .body li::marker { color: var(--accent); }
+  .steps .body a { color: #7CC6DC; text-decoration: underline; text-decoration-color: rgba(124, 198, 220, .5); text-underline-offset: 3px; border: 0; }
+  .steps .body a:hover { color: #A8DDEC; text-decoration-color: currentColor; }
+  .steps .plabel { margin-top: 1.1em; color: var(--muted); }
+  .steps .soon { color: var(--muted); }
+  .steps .site { display: inline-block; margin-top: 16px; font-size: clamp(14px, 1vw, 15px); color: #7CC6DC; text-decoration: underline; text-decoration-color: rgba(124, 198, 220, .5); text-underline-offset: 3px; border: 0; }
+  .steps .site:hover { color: #A8DDEC; }
+  /* партнёры — отдельным блоком слева внизу страницы */
+  .steps .pp { position: absolute; left: clamp(22px, 6.5vw, 104px); bottom: clamp(40px, 8vh, 76px); max-width: min(500px, calc(100% - 60px)); }
+  .steps .pp h3 { margin: 0 0 8px; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .steps .pp ul { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; max-width: none; list-style: none; font-size: clamp(13.5px, .95vw, 14.5px); line-height: 1.45; color: #A39BA5; }
+  .steps .pp.nda p { margin: 0; max-width: 30em; font-size: clamp(12.5px, .9vw, 13.5px); line-height: 1.45; color: var(--muted); }
+  .steps .pp li { margin: 0; padding: 0; }
+  .steps .pp a { color: #7CC6DC; text-decoration: underline; text-decoration-color: rgba(124, 198, 220, .5); text-underline-offset: 3px; border: 0; }
+  .steps .pp a:hover { color: #A8DDEC; }
+  /* контакты */
+  .steps .pp.cl { max-width: min(640px, calc(100% - 60px)); }
+  .steps ul.links.row { display: flex; flex-direction: column; gap: 9px; max-width: none; margin: 0; padding: 0; list-style: none; font-size: clamp(14px, 1.05vw, 16px); }
+  .steps ul.links.row li { margin: 0; padding: 0; }
+  .steps ul.links.row a { display: inline-flex; align-items: center; gap: .55em; color: var(--ink); text-decoration: none; }
+  .steps ul.links.row a:hover { color: #7CC6DC; }
+  .steps ul.links.row .logo { width: .95em; height: .95em; fill: currentColor; }
+  /* календарь записи на звонок: виджет Calendly, появляется, когда в настройках страницы задана ссылка */
+  .steps .calwrap { margin-top: 6px; }
+  .steps .cal { max-width: none; border: 0; padding: 0; min-height: 0; }
+  .steps .cal .calendly-inline-widget { min-width: 300px; height: min(640px, calc(100vh - 290px)); border-radius: 12px; overflow: hidden; }
+  .steps .cal + .calph { display: none; }
+  .steps .calph { margin: 0; padding: 18px 20px; border: 1px dashed rgba(243, 238, 232, .22); border-radius: 12px; font-size: 13.5px; color: var(--muted); }
+  /* точки-навигация у правого края: текущий шаг крупнее, при наведении — название */
+  .dots { position: fixed; right: 14px; top: 50%; z-index: 6; display: flex; flex-direction: column; gap: 4px; transform: translateY(-50%); }
+  .dots a { position: relative; display: block; width: 18px; height: 14px; }
+  .dots a::before { content: ""; position: absolute; right: 6px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 238, 232, .3); transition: background .2s, transform .2s; }
+  .dots a:hover::before { background: rgba(243, 238, 232, .8); }
+  .dots a[aria-current]::before { background: var(--accent); transform: scale(1.6); }
+  .dots a span { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); padding: 3px 8px; border-radius: 999px; background: rgba(19, 18, 24, .8); font-size: 11px; white-space: nowrap; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .dots a:hover span { opacity: 1; }
+  @media (max-width: 720px) {
+    /* телефон: сцена в верхней части экрана, текст кейса стоит свободно — свободное место делится 2 : 1 над текстом
+       и под ним, поэтому короткий текст опускается ниже, длинный поднимается; партнёры и ссылки — в самом низу */
+    .steps section.slide, .steps section.slide.first { flex-direction: column; align-items: stretch; justify-content: flex-start; height: 100vh; height: 100svh; padding: 62px 30px 26px 18px; }
+    .steps section.slide::before { content: ""; flex: 2 1 calc(30vh - 62px); flex-basis: calc(30svh - 62px); min-height: 0; }   /* кейсы: над текстом не меньше места под сцену (пока текст помещается) плюс две доли свободного */
+    .steps section.slide::after { content: ""; order: 1; flex: 1 1 0; min-height: 0; }                                              /* и одна доля свободного места под текстом */
+    .steps section.slide.first::before { flex-grow: 0; flex-basis: calc(66vh - 62px); flex-basis: calc(66svh - 62px); }             /* первая страница: портрет сверху, текст с двух третей */
+    .steps section.slide.first::after { content: none; }
+    .steps .pg .cbtn { display: none; }
+    .steps .pp.mob { display: block; }
+    .steps .pp.mob .cbtn { margin-top: 0; }
+    .steps .pg, .steps .first .pg { flex: none; width: 100%; }
+    .steps .pp, .steps .pp.cl { position: static; order: 2; flex: none; margin-top: auto; padding-top: 20px; max-width: none; }
+    .dots { right: 2px; }
+    .dots a span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html.listpage { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="grad" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><b class="shade"></b><b class="grain"></b></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav class="tabs" aria-label="Versions"><a href="/preview/" aria-current="page">main</a><a href="/preview/?tune">tune</a></nav>
+<main class="list"></main>
+
+<div class="steps">
+  <section class="slide first" id="about" data-scene="" data-name="About">
+    <article class="pg">
+      <h1>Aleksandr Barinov</h1>
+      <p class="sum"><b>Real estate professional</b> specializing in <b>concept development</b>, <b>masterplanning</b>, and <b>technology solutions</b> for <em><span style="white-space:nowrap">large-scale</span> development</em>.</p>
+      <a class="cbtn" href="#contacts">Contacts</a>
+    </article>
+    <aside class="pp mob"><a class="cbtn" href="#contacts">Contacts</a></aside>
+  </section>
+
+  <section class="slide" id="rubiqos" data-scene="robots" data-name="RubiqOS">
+    <article class="pg">
+      <h1 class="pt">RubiqOS</h1>
+      <p class="sub">Physical AI platform for resort operations.</p>
+      <div class="body">
+        <p>RubiqOS orchestrates day-to-day operations between people and robots. Its engine plans the tasks, splits the work between staff and machines, and runs both as one team.</p>
+      </div>
+      <a class="site" href="https://rubiqos.com/" target="_blank" rel="noopener">rubiqos.com ↗</a>
+    </article>
+    
+  </section>
+
+  <section class="slide" id="island" data-scene="island" data-name="Private island">
+    <article class="pg">
+      <h1 class="pt">Private island development</h1>
+      <p class="sub">Masterplan development for a $1B resort on a private island in the Caribbean.</p>
+      <div class="body">
+        <p>My concept won a <a href="https://www.ribacompetitions.com/" target="_blank" rel="noopener">RIBA competition</a>, and I was invited to join the project as Lead Masterplan Architect. I was the third member of the team and helped shape the initial vision, the masterplan and the overall development concept.</p>
+        <p>My scope covered the architectural and development concept of the island, strategic planning and cross-disciplinary coordination.</p>
+      </div>
+      
+    </article>
+    <aside class="pp nda"><p>This project is under NDA,<br>so the details are anonymized.</p></aside>
+  </section>
+
+  <section class="slide" id="cern" data-scene="cern" data-name="CERN campus">
+    <article class="pg">
+      <h1 class="pt">CERN campus</h1>
+      <p class="sub">Concept development for a laboratory complex on the CERN campus.</p>
+      <div class="body">
+        <p>I helped shape the concept for a complex of administrative buildings and laboratories at CERN. I ran several strategy sessions with the architectural teams and laboratory representatives to define clear requirements for the architectural design.</p>
+      </div>
+      
+    </article>
+    <aside class="pp"><h3>In collaboration with</h3><ul>
+          <li><a href="https://home.cern/" target="_blank" rel="noopener">CERN</a></li>
+          <li><a href="https://www.nickl-partner.com/en/" target="_blank" rel="noopener">Nickl &amp; Partner</a></li>
+        </ul></aside>
+  </section>
+
+  <section class="slide" id="easyinn" data-scene="globe" data-name="Easyinn">
+    <article class="pg">
+      <h1 class="pt">Easyinn</h1>
+      <p class="sub">Platform for automated property management.</p>
+      <div class="body">
+        <p>Easyinn started as an internal tool for running my own network of hotels with 280 units in total. It included a keyless access system and a guest app with a marketplace of local services.</p>
+        <p>It was later spun off as a standalone product and launched in several countries.</p>
+      </div>
+      
+    </article>
+    <aside class="pp"><h3>In collaboration with</h3><ul>
+          <li><a href="https://www.guesty.com/" target="_blank" rel="noopener">Guesty</a></li>
+          <li><a href="https://nuki.io/" target="_blank" rel="noopener">Nuki</a></li>
+        </ul></aside>
+  </section>
+
+  <section class="slide" id="moscow" data-scene="moscow" data-name="Moscow-2050">
+    <article class="pg">
+      <h1 class="pt">Foresight Moscow‑2050</h1>
+      <p class="sub">The largest foresight study for the Moscow masterplan.</p>
+      <div class="body">
+        <p>I was part of the team that developed the methodology, strategy and overall structure of the study for the Moscow masterplan — a joint effort of three universities and research institutions and more than 2,000 experts from business, government and academia.</p>
+        <p>The project shaped the long-term development strategy of the Moscow masterplan and made several landmark projects possible, including:</p>
+        <ul>
+          <li>Autonomous taxis and delivery drones launched in real urban conditions together with <a href="https://yandex.com/" target="_blank" rel="noopener">Yandex</a> and <a href="https://vkusvill.ru/" target="_blank" rel="noopener">VkusVill</a>.</li>
+          <li><a href="https://badaevsky.com/en/" target="_blank" rel="noopener">Badaevsky</a> — a one-of-a-kind residential complex raised 17 meters above the ground.</li>
+          <li><a href="https://en.wikipedia.org/wiki/Moscow_Regular_River_Transport" target="_blank" rel="noopener">Moscow Regular River Transport</a> — the launch and route planning of the city's regular river service.</li>
+        </ul>
+      </div>
+      
+    </article>
+    <aside class="pp"><h3>In collaboration with</h3><ul>
+          <li><a href="https://genplanmos.ru/" target="_blank" rel="noopener">Moscow Masterplan Institute</a></li>
+          <li><a href="https://www.hse.ru/en/" target="_blank" rel="noopener">Higher School of Economics</a></li>
+        </ul></aside>
+  </section>
+
+  <section class="slide" id="aircraft" data-scene="avia" data-name="Aircraft plant">
+    <article class="pg">
+      <h1 class="pt">Aircraft assembly plant</h1>
+      <p class="sub">Masterplan optimization for a high-tech manufacturing site.</p>
+      <div class="body">
+        <p>The facility builds civil aircraft as well as fourth- and fifth-generation fighter jets.</p>
+        <p>My task was to expand and partially redesign the site to make room for new production facilities.</p>
+      </div>
+      
+    </article>
+    <aside class="pp nda"><p>This project is under NDA,<br>so the details are anonymized.</p></aside>
+  </section>
+
+  <section class="slide" id="habithai" data-scene="" data-name="Habithai">
+    <article class="pg">
+      <h1 class="pt">Habithai</h1>
+      <p class="sub">Gated community development in Thailand.</p>
+      <div class="body">
+        <p>I developed the masterplan and the product and architectural concepts for a gated community of 11 premium villas on Koh Samui, Thailand.</p>
+      </div>
+      
+    </article>
+    
+  </section>
+
+  <section class="slide" id="petersburg" data-scene="spb" data-name="Saint Petersburg masterplan">
+    <article class="pg">
+      <h1 class="pt">Saint Petersburg masterplan</h1>
+      <p class="sub">A strategy for an informal cultural center of the city, formed through three projects.</p>
+      <div class="body">
+        <ul>
+          <li>Sevkabel Port — a former cable plant on the Vasilievsky Island waterfront.</li>
+          <li>New Holland — a historic island in the city center.</li>
+          <li>Nikolskiye Ryady — a restored 40,000 m² historic market building.</li>
+        </ul>
+        <p>At Nikolskiye Ryady the goal was to increase the value of the building fivefold within five years: create an attractive public space, fill it with hospitality operators, and acquire and redevelop the neighboring buildings in the block.</p>
+      </div>
+
+    </article>
+    <aside class="pp"><h3>In collaboration with</h3><ul>
+          <li><a href="https://milesandyards.com/" target="_blank" rel="noopener">Miles &amp; Yards</a></li>
+          <li><a href="https://arch-katarsis.com/" target="_blank" rel="noopener">Katarsis Architects</a></li>
+        </ul></aside>
+  </section>
+
+  <section class="slide" id="colony" data-scene="" data-name="The Colony">
+    <article class="pg">
+      <h1 class="pt">The Colony</h1>
+      
+      <div class="body">
+        <p class="soon">Description coming soon.</p>
+      </div>
+      
+    </article>
+    
+  </section>
+
+  <section class="slide" id="contacts" data-scene="me" data-name="Contacts">
+    <article class="pg">
+      <h1 class="pt">Contacts</h1>
+      <p class="sub">Book a discovery call or send a message.</p>
+      <div class="calwrap">
+        <div class="cal" id="calendly"></div>
+        <p class="calph">The booking calendar will appear here.</p>
+      </div>
+    </article>
+    <aside class="pp cl"><ul class="links row">
+    <li><a href="https://wa.me/12428075582" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></li>
+    <li><a href="https://t.me/forbarinov" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></li>
+    <li><a href="https://x.com/BarinovLive" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X.com</a></li>
+    <li><a href="https://medium.com/@barinov.live" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>Medium</a></li>
+    <li><a href="https://www.linkedin.com/in/forbarinov/" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+  </ul></aside>
+  </section>
+</div>
+
+
+
+<script>
+  /* ——— Вставь адреса, когда будут. Пустая строка = без ссылки. ——— */
+  var LINKS = {
+    x:        "https://x.com/BarinovLive",
+    medium:   "https://medium.com/@barinov.live",
+    linkedin: "https://www.linkedin.com/in/forbarinov/",
+    calendly: ""    // https://calendly.com/username/30min
+  };
+
+  [].forEach(function (k) {
+    var li = document.querySelector('[data-link="' + k + '"]');
+    if (!LINKS[k]) { li.remove(); return; }
+    var a = document.createElement('a');
+    a.href = LINKS[k]; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = li.textContent;
+    li.replaceChildren(a);
+  });
+
+  /* описание проекта раскрывается под ним */
+  document.querySelectorAll('.more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.closest('.case').querySelector('.content').classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'less' : 'more';
+    });
+  });
+
+  if (LINKS.calendly) {
+    var box = document.getElementById('calendly');
+    box.innerHTML = '<div class="calendly-inline-widget"></div>';
+    box.firstChild.setAttribute('data-url', LINKS.calendly + '?hide_gdpr_banner=1&background_color=151a24&text_color=e6e8ee&primary_color=dc1f5c');
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    document.body.appendChild(s);
+  } else {
+    document.getElementById('calendly').remove();
+  }
+</script>
+
+<script>
+  /* ——— Фон: облако точек на «дышащей» сфере, медленно вращается ———
+     Часть точек соединена с ближайшими соседями тонкими линиями — получается граф.
+     Все настройки собраны в D (десктоп) и MOB (поправки для телефона). */
+  (function () {
+    var c = document.getElementById('bg'), x = c.getContext('2d');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, PTS = [], EDGES, SX, SY, NR, raf = 0, clock = 0, last = null;
+    var MX = null, MY = null, MZ = null;          /* нормали поверхностей в точках сцены (есть не у всех сцен) */
+    var BKI = null;                                /* ступень яркости каждой точки в текущем кадре */
+    var DX, DY, fresh = true;                     /* показанные положения точек: плавно догоняют расчётные, поэтому смена сцены — прямой перелёт */
+    var RAD = 1, FCX = 0, FCZ = 0;                /* центр и характерный радиус текущей сцены в плане — для затухания яркости к краям */
+    var NX, NY, NZ;                               /* ближайшая точка линии для каждой точки текущей сцены */
+    var Q1, Q2, UX, UY, UZ, SZ, pinned = null;   /* случайные числа и направление разлёта каждой точки, её размер в кадре; закреплённая сцена (режим отладки) */
+    /* настройки каждой сцены (их же крутит панель отладки):
+       scale — размер, x/y — центр в долях экрана, tilt — наклон вида (0 — с уровня глаз, 1.5 — сверху),
+       turn — поворот, swing — размах покачивания (0 — непрерывное вращение), speed — скорость,
+       dot / dotHalo — размер точек формы и облака, bright — прибавка яркости,
+       free — доля точек, которые не собираются и остаются в сфере, halo — доля точек в облаке вокруг формы,
+       spread — разлёт облака, jitter — размытие самой формы,
+       edge — прижатие остальных точек к линиям сцены (0 — нет, 1 — все точки на линиях),
+       rim — выделение профиля объёмной модели (0 — нет),
+       fade — затухание яркости от центра сцены к краям (0 — нет; акцентные линии не гаснут),
+       persp — раскрытие перспективы (0 — без неё, плоская проекция; 1 — как было; больше — дальние части мельче, ближние крупнее),
+       accent / accentDot — яркость и размер точек линий (берег и дороги), marina — яркость марины, build — яркость зданий */
+    var DEF = {
+      robots: { scale: 0.93, x: 0.65, y: 0.285, tilt: 0.27, turn: -0.14, swing: 0.65, speed: 0.22, dot: 0.7, dotHalo: 0.9, bright: 1.1, free: 0.2, halo: 0.08, spread: 1.5, jitter: 0.02, edge: 0, accent: 1, accentDot: 1, marina: 1, build: 1, rim: 0.8, persp: 1.2, fade: 0 },
+      cern:   { scale: 2.5, x: 0.64, y: 0.38, tilt: 0.42, turn: -0.17, swing: 0.48, speed: 0.15, dot: 0.75, dotHalo: 1.1, bright: 1.1, free: 0.32, halo: 0.64, spread: 0.88, jitter: 0, edge: 0.59, accent: 0.9, accentDot: 1.25, marina: 2.8, build: 0.35, rim: 0, persp: 2.45, fade: 0.45 },
+      moscow: { scale: 2.25, x: 0.7, y: 0.41, tilt: 0.58, turn: -1.67, swing: 0, speed: 0.03, dot: 0.55, dotHalo: 1.85, bright: 0.9, free: 0.57, halo: 0.14, spread: 0.71, jitter: 0.01, edge: 0, accent: 2.6, accentDot: 1.15, marina: 2.45, build: 3, rim: 0, persp: 1.2, fade: 0 },
+      spb:    { scale: 1.5, x: 0.735, y: 0.3, tilt: 0.43, turn: -0.01, swing: 0.2, speed: 0.13, dot: 0.5, dotHalo: 1.5, bright: 2.55, free: 0, halo: 0, spread: 0.32, jitter: 0, edge: 0.1, accent: 1.05, accentDot: 1.4, marina: 3, build: 3, rim: 0, persp: 2.55, fade: 0.45 },
+      avia:   { scale: 1.42, x: 0.675, y: 0.4, tilt: 0.37, turn: 0.33, swing: 0.32, speed: 0.14, dot: 0.75, dotHalo: 1.4, bright: 1.2, free: 0, halo: 0.9, spread: 0.8, jitter: 0, edge: 0.68, accent: 1.2, accentDot: 1.15, marina: 1.35, build: 2.3, rim: 0, persp: 3.55, fade: 0.85 },
+      me:     { scale: 0.91, x: 0.73, y: 0.5, tilt: 0, turn: 0, swing: 0.22, speed: 0.25, dot: 0.75, dotHalo: 0.6, bright: 1, free: 0.17, halo: 0.38, spread: 0.4, jitter: 0, edge: 0.26, accent: 1.5, accentDot: 1, marina: 0.95, build: 1.2, rim: 0, persp: 1, fade: 0 },
+      globe:  { scale: 1.38, x: 0.715, y: 0.5, tilt: 0.49, turn: 0.26, swing: 0.3, speed: 0.29, dot: 0.85, dotHalo: 1, bright: 0.65, free: 0.47, halo: 0.67, spread: 0.43, jitter: 0, edge: 0.54, accent: 1.3, accentDot: 1.1, marina: 2.3, build: 1.4, rim: 0, persp: 1, fade: 0 },
+      island: { scale: 1.85, x: 0.7, y: 0.43, tilt: 0.65, turn: -0.45, swing: 0.08, speed: 0.53, dot: 1, dotHalo: 1.55, bright: 1.3, free: 0.23, halo: 0.44, spread: 1.05, jitter: 0, edge: 0.4, accent: 1.85, accentDot: 0.8, marina: 1.5, build: 1, rim: 0, persp: 1.75, fade: 0.5 }
+    };
+    var V = {}, vk, vp;
+    for (vk in DEF) { V[vk] = {}; for (vp in DEF[vk]) V[vk][vp] = DEF[vk][vp]; }
+    var TX, TY, TZ, TD, TH, ARM = {}, SC = {}, cur = 'robots', want = 'robots', morph = 0, goal = 0;   /* сцены из точек: места точек в 3D, какая сцена собрана и какая запрошена, степень сборки */
+    var D = {
+      size: .94,        /* радиус сферы в долях высоты экрана */
+      x: .88,          /* центр по горизонтали, в долях ширины */
+      y: .43,          /* центр по вертикали, в долях высоты */
+      speed: .34,      /* скорость вращения и «дыхания» */
+      count: 14000,     /* число точек */
+      dot: 1,          /* размер точки */
+      alpha: .72,      /* яркость */
+      breathe: 2.7,    /* насколько сильно сфера меняет форму */
+      accent: 7,      /* доля акцентных точек, % */
+      links: 0         /* связи между соседними точками выключены (доля точек со связью, %) */
+    };
+    var MOB = { size: .48, x: 1.05, y: .34, count: 5000 };
+    var P = {};
+    /* соседи точки на такой сфере стоят через эти шаги по номеру */
+    var OFF = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
+
+    function defaults() {
+      var k;
+      for (k in D) P[k] = D[k];
+      if (innerWidth < 720) for (k in MOB) P[k] = MOB[k];
+    }
+
+    function rnd(i, s) { var v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); }
+
+    function build() {
+      var n = Math.max(1, Math.round(P.count)), g = Math.PI * (3 - Math.sqrt(5)), i;
+      PTS = [];
+      for (i = 0; i < n; i++) {
+        var y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * g;
+        PTS.push([Math.cos(a) * r, y, Math.sin(a) * r, (i * 7919 % 1000) < P.accent * 10]);
+      }
+      SX = new Float32Array(n); SY = new Float32Array(n); NR = new Float32Array(n);
+      Q1 = new Float32Array(n); Q2 = new Float32Array(n); UX = new Float32Array(n); UY = new Float32Array(n); UZ = new Float32Array(n); SZ = new Float32Array(n); DX = new Float32Array(n); DY = new Float32Array(n); fresh = true;
+      for (i = 0; i < n; i++) {
+        var dz0 = 1 - 2 * rnd(i, 14), dq0 = Math.sqrt(1 - dz0 * dz0), da0 = 6.2832 * rnd(i, 15);
+        Q1[i] = rnd(i, 12); Q2[i] = rnd(i, 13); UX[i] = dq0 * Math.cos(da0); UY[i] = dz0; UZ[i] = dq0 * Math.sin(da0); SZ[i] = 1;
+      }
+      /* связи: случайная часть точек соединяется с ближайшим соседом, некоторые — ещё и со вторым */
+      var list = [];
+      for (i = 0; i < n; i++) {
+        if (rnd(i, 1) * 100 >= P.links) continue;
+        var best = -1, bd = 9, second = -1, sd = 9, p = PTS[i];
+        for (var o = 0; o < OFF.length; o++) for (var sg = -1; sg <= 1; sg += 2) {
+          var j = i + sg * OFF[o];
+          if (j < 0 || j >= n) continue;
+          var q = PTS[j], dx = p[0] - q[0], dy = p[1] - q[1], dz = p[2] - q[2], dd = dx * dx + dy * dy + dz * dz;
+          if (dd < bd) { second = best; sd = bd; best = j; bd = dd; } else if (dd < sd) { second = j; sd = dd; }
+        }
+        if (best >= 0) list.push(i, best);
+        if (second >= 0 && rnd(i, 2) < .55) list.push(i, second);
+      }
+      EDGES = new Int32Array(list);
+      targets();
+    }
+
+    /* ——— Парк роботов: объёмная сцена в настоящем масштабе (единица — метр, земля на высоте 0) ———
+       Сзади под углом стоит автономный гольф-кар (2,5 м), слева впереди — гуманоид (1,8 м), справа у
+       самого зрителя — робот-доставщик с высоким флажком (корпус 0,55 м), над ним висит квадрокоптер.
+       Тела — цилиндры, шары и коробки; каждая машина строится в своих осях (x — вперёд) и ставится
+       на место с поворотом. Точки раскладываются по поверхностям, у коробок часть идёт на рёбра. */
+    /* остров: контур берега по спутниковому снимку (x — восток, z — север; ближний к зрителю берег — южный).
+       Западная половина — узкая песчаная коса, восточная — широкая, с большой лагуной и островком в ней
+       и второй, круглой лагуной с островком посередине. Рельеф почти плоский. */
+    var ISLE = [[-2.7, -.42], [-2.0, -.44], [-1.5, -.42], [-1.0, -.4], [-.6, -.42], [-.1, -.5], [0, -.62], [.1, -.5], [.6, -.42], [1.0, -.35], [1.5, -.3], [1.9, -.2], [2.3, -.05], [2.7, .05], [2.75, .3], [2.4, .42], [2.0, .55], [1.6, .72], [1.2, .78], [.7, .78], [.4, .8], [.3, .62], [.1, .5], [-.2, .3], [-.5, .05], [-.9, -.15], [-1.4, -.25], [-2.0, -.3], [-2.7, -.33]];
+    var LAG = [[0, -.3], [.1, .25], [.4, .5], [1.0, .55], [1.25, .35], [1.3, .05], [1.1, -.15], [.5, -.28]];
+    function hgt(px, pz) {
+      return .1 * Math.exp(-((px - 2.1) * (px - 2.1) / .4 + (pz - .25) * (pz - .25) / .1)) + .06 * Math.exp(-((px - .65) * (px - .65) / .15 + (pz - .2) * (pz - .2) / .02)) + .05 * Math.exp(-((px + .3) * (px + .3) / .3 + (pz + .2) * (pz + .2) / .05));
+    }
+    function inPoly(P1, px, pz) {
+      var inside = false, n = P1.length, i, j;
+      for (i = 0, j = n - 1; i < n; j = i++) {
+        var a = P1[i], b = P1[j];
+        if ((a[1] > pz) !== (b[1] > pz) && px < (b[0] - a[0]) * (pz - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+      }
+      return inside;
+    }
+    function onIsle(px, pz) {
+      if (!inPoly(ISLE, px, pz)) return false;
+      var ex = (px - .65) / .42, ez = (pz - .2 - (px - .65) * .12) / .11;
+      if (inPoly(LAG, px, pz) && ex * ex + ez * ez > 1) return false;                    /* большая лагуна, кроме островка */
+      var d2 = (px - 1.75) * (px - 1.75) + (pz - .3) * (pz - .3);
+      if (d2 < .078 && d2 > .02) return false;                                          /* круглая лагуна-кольцо */
+      return true;
+    }
+
+    /* остров: точки сняты с настоящей 3D-модели мастер-плана (берег, дороги, здания, марина, холмы, зелень).
+       По 6 байт на точку: x и z (по 2 байта), высота, признак: 0 — фон (зелень, холмы), 1 — здания,
+       2 — берег и дороги, 3 — марина с причалами и яхтами. Порядок перемешан,
+       поэтому любое число первых точек даёт ровную выборку. */
+    /* данные сцен лежат отдельными файлами в /data и подгружаются, когда сцена нужна (и заранее — для соседних страниц);
+       на телефоне берётся облегчённый набор — первые 5000 точек того же перемешанного набора, то есть ровно те, что он рисует */
+    var IP = null, MP = null, AP = null, SPB = null, CP = null, PP = null, GP = null, DV = '9', LOADING = {};
+    function dat(kind) { return kind === 'island' ? IP : kind === 'moscow' ? MP : kind === 'avia' ? AP : kind === 'spb' ? SPB : kind === 'cern' ? CP : kind === 'me' ? PP : kind === 'globe' ? GP : null; }
+    function has(kind) { if (kind === 'robots') return true; var d = dat(kind); return !!d && !(d.lite && d.n < PTS.length); }
+    function load(kind, done) {
+      if (has(kind)) { if (done) done(); return; }
+      if (LOADING[kind]) { if (done) LOADING[kind].push(done); return; }
+      LOADING[kind] = done ? [done] : [];
+      var lite = kind !== 'globe' && PTS.length <= 5000;
+      fetch('/data/' + kind + (lite ? '.m' : '') + '.json?v=' + DV).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }).then(function (d) {
+        if (kind === 'island') IP = d; else if (kind === 'moscow') MP = d; else if (kind === 'avia') AP = d; else if (kind === 'spb') SPB = d; else if (kind === 'cern') CP = d; else if (kind === 'me') PP = d; else if (kind === 'globe') GP = d;
+        delete SC[kind];
+        var cbs = LOADING[kind] || []; delete LOADING[kind];
+        for (var ci = 0; ci < cbs.length; ci++) cbs[ci]();
+      }).catch(function () { delete LOADING[kind]; });
+    }
+
+    /* Москва: точки сняты с настоящих геоданных OpenStreetMap (© участники OpenStreetMap, лицензия ODbL) в пределах
+       20 км от центра: магистрали и главные улицы, реки и каналы, парки и леса крупнее 0,25 км², второстепенные улицы.
+       По 5 байт на точку: x и z (по 2 байта, километры от центра), признак: 0 — второстепенные улицы (фон),
+       1 — парки, 2 — магистрали, 3 — вода. Порядок перемешан. */
+
+    /* Авиазавод: точки сняты с геоданных OpenStreetMap (© участники OpenStreetMap, лицензия ODbL) — территория
+       Новосибирского авиационного завода им. В. П. Чкалова и аэродром Ельцовка: взлётная полоса 01/19, рулёжные
+       дорожки, перрон, границы территорий, корпуса (подняты по этажности), окружающая застройка, дороги и пути.
+       По 6 байт на точку: x и z (по 2 байта, километры), высота (доля от наибольшей), признак: 0 — фон,
+       1 — корпуса завода и аэродрома, 2 — полоса, рулёжки и границы. Порядок перемешан. */
+    /* центр Петербурга (OpenStreetMap): вода, дороги и кварталы фоном; Севкабель Порт, Новая Голландия и Никольские ряды — подробно */
+
+    /* CERN: точки сняты с геоданных OpenStreetMap (© участники OpenStreetMap, лицензия ODbL) — площадка в Мейрине:
+       корпуса внутри границы кампуса (подняты по этажности), его внутренние проезды, границы кампуса и соседних
+       площадок, тоннели ускорителей (протонный синхротрон и бустер, кольцо SPS, проходящие рядом участки БАК),
+       окружающие дороги и застройка. По 6 байт на точку: x и z (по 2 байта, километры), высота (доля от
+       наибольшей), признак: 0 — фон, 1 — корпуса кампуса, 2 — границы, 3 — тоннели ускорителей. Порядок перемешан. */
+
+    /* Портрет (собирается при наведении на имя): точки сняты с линий контурного рисунка.
+       По 4 байта на точку: x и y в долях ширины и высоты рисунка. Порядок случайный. */
+
+    /* Easyinn: земной шар. С карты мира Natural Earth (общественное достояние) взяты только точки суши и
+       береговых линий — долгота и широта, по 4 байта на точку: сначала 4200 точек суши, затем 2400 точек берегов.
+       Контур шара, сетка, узлы-отели и дуги между ними строятся прямо в коде. */
+
+    function arm(kind) {
+      if (ARM[kind]) return ARM[kind];
+      var L = [], tot = 0, g = 1, dx = 0, dy = 0, dz = 0, yc = 1, ys = 0;
+      function put(x0, y0, z0, yaw, gain) { dx = x0; dy = y0; dz = z0; yc = Math.cos(yaw); ys = Math.sin(yaw); g = gain; }
+      function at(p) { return [dx + p[0] * yc + p[2] * ys, dy + p[1], dz + p[2] * yc - p[0] * ys]; }
+      function C(a, b, r, cap, m) {
+        a = at(a); b = at(b);
+        var len = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]) + (b[2] - a[2]) * (b[2] - a[2]));
+        var side = 6.2832 * r * len, caps = cap ? 6.2832 * r * r : 0, w = (side + caps) * (m || 1) * g;
+        L.push({ a: a, b: b, r: r, len: len, capf: caps / (side + caps), w: w }); tot += w;
+      }
+      function S(c, r, m) { var w = 12.566 * r * r * (m || 1) * g; L.push({ c: at(c), r: r, w: w }); tot += w; }
+      function B(c, h, m) { var w = 8 * (h[0] * h[1] + h[1] * h[2] + h[0] * h[2]) * (m || 1) * g; L.push({ bc: at(c), h: h, yc: yc, ys: ys, w: w }); tot += w; }
+      function E(c, h, m) { var w = 5.2 * (h[0] * h[1] + h[1] * h[2] + h[0] * h[2]) * (m || 1) * g; L.push({ ec: at(c), h: h, yc: yc, ys: ys, w: w }); tot += w; }
+      function T3(a, b, c, m) { a = at(a); b = at(b); c = at(c); var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx, w = Math.sqrt(cx * cx + cy * cy + cz * cz) * (m || 1) * g; L.push({ t3: [a, b, c], w: w }); tot += w; }
+      function R(c, rad, m, kz, tb) { var w = rad * .4 * (m || 1) * g; L.push({ rc: at(c), R: rad, kz: kz || 1, tb: tb || .006, w: w }); tot += w; }
+      var k, sx, sz;
+
+      /* тонкая чёткая линия: вес задаётся на единицу длины */
+      function Ln(a, b, kk) { C(a, b, .003, false, 1); var o = L[L.length - 1]; tot -= o.w; o.w = o.len * kk * g; tot += o.w; o.ln = 1; }
+
+      /* ——— Частный остров: макет мастер-плана ———
+         Поверхность острова, линия берега, лагуна-марина с причалами и зелёным островком, башня на круглом
+         островке, виллы на воде, террасное здание на северном берегу, дороги, причал, застройка
+         и «булавки» над ключевыми объектами. Масштаб условный. */
+      if (kind === 'island') {
+        put(0, 0, 0, 0, 1);
+        L.push({ pg: 1, w: 30 }); tot += 30;
+        var n0 = ISLE.length, q0, q1, pl, pi;
+        for (k = 0; k < n0; k++) { q0 = ISLE[k]; q1 = ISLE[(k + 1) % n0]; Ln([q0[0], 0, q0[1]], [q1[0], 0, q1[1]], .55); }
+        /* берега лагун и островков */
+        for (k = 0; k < LAG.length; k++) { q0 = LAG[k]; q1 = LAG[(k + 1) % LAG.length]; Ln([q0[0], 0, q0[1]], [q1[0], 0, q1[1]], .5); }
+        for (k = 0; k < 20; k++) {
+          var a0 = k * .31416, a1 = (k + 1) * .31416;
+          Ln([.65 + .42 * Math.cos(a0), 0, .2 + .11 * Math.sin(a0) + .0504 * Math.cos(a0)], [.65 + .42 * Math.cos(a1), 0, .2 + .11 * Math.sin(a1) + .0504 * Math.cos(a1)], .5);
+          Ln([1.75 + .28 * Math.cos(a0), 0, .3 + .28 * Math.sin(a0)], [1.75 + .28 * Math.cos(a1), 0, .3 + .28 * Math.sin(a1)], .5);
+          Ln([1.75 + .14 * Math.cos(a0), 0, .3 + .14 * Math.sin(a0)], [1.75 + .14 * Math.cos(a1), 0, .3 + .14 * Math.sin(a1)], .5);
+        }
+        function road(pts, kk) { for (var r0 = 0; r0 < pts.length - 1; r0++) { var p = pts[r0], q = pts[r0 + 1]; Ln([p[0], hgt(p[0], p[1]) + .012, p[1]], [q[0], hgt(q[0], q[1]) + .012, q[1]], kk); } }
+        /* дороги: вдоль косы, вокруг большой лагуны и на восток */
+        road([[-2.6, -.375], [-1.5, -.335], [-.9, -.275], [-.4, -.12], [-.12, .2], [.12, .43], [.38, .68], [1.0, .67], [1.45, .6], [1.95, .48], [2.5, .3]], .7);
+        road([[-.4, -.12], [-.12, -.38], [.5, -.36], [1.1, -.25], [1.42, -.1], [1.43, .28], [1.45, .6]], .55);
+        road([[-.12, -.38], [0, -.58]], .5);
+        /* причал у южной бухты */
+        Ln([0, 0, -.6], [0, 0, -.86], .9); Ln([-.07, 0, -.8], [.07, 0, -.8], .7); Ln([-.07, 0, -.72], [.07, 0, -.72], .7);
+        /* застройка: виллы вдоль косы, по берегам лагуны и на островке, отель у пляжа, клуб на востоке */
+        function house(hx, hz, yaw, w0, h0, d0) { put(hx, hgt(hx, hz), hz, yaw, 3); B([0, h0, 0], [w0, h0, d0]); }
+        for (k = 0; k < 9; k++) house(-2.45 + k * .2, -.385 + k * .008, .03, .04, .028, .025);
+        house(.8, .68, 0, .3, .025, .03); house(.8, .72, 0, .25, .045, .022); house(.8, .75, 0, .2, .065, .015);
+        house(-.22, .04, .95, .12, .045, .05);
+        for (k = 0; k < 5; k++) house(.3 + k * .19, -.345 + k * .012, .08, .045, .03, .03);
+        for (k = 0; k < 4; k++) house(.42 + k * .15, .175 + k * .018, .12, .04, .028, .025);
+        for (k = 0; k < 6; k++) house(2.0 + rnd(k, 31) * .6, .12 + rnd(k, 32) * .25, rnd(k, 33) * 3, .045, .03, .035);
+        house(-.3, -.26, .3, .12, .06, .05); house(-.75, -.3, .2, .07, .035, .04); house(1.52, .52, -.2, .09, .045, .05);
+        /* башня на круглом островке: сужается кверху, со шпилем; к островку ведёт мост */
+        put(1.75, hgt(1.75, .3), .3, 0, 3);
+        C([0, 0, 0], [0, .04, 0], .11, true); C([0, .04, 0], [0, .3, 0], .075); C([0, .3, 0], [0, .56, 0], .062); C([0, .56, 0], [0, .6, 0], .05, true);
+        for (k = 1; k < 6; k++) C([0, k * .1, 0], [0, k * .1 + .004, 0], .08 - k * .004, false, 14);
+        put(0, 0, 0, 0, 1);
+        Ln([1.75, hgt(1.75, .3) + .6, .3], [1.75, hgt(1.75, .3) + .86, .3], 1.4);
+        Ln([1.43, .01, .27], [1.63, .01, .3], .9); Ln([1.43, .01, .3], [1.63, .01, .33], .9);
+        /* марина в большой лагуне: причалы-гребёнки вдоль берегов лагуны и вокруг зелёного островка */
+        for (k = 0; k < LAG.length; k++) {
+          q0 = LAG[k]; q1 = LAG[(k + 1) % LAG.length];
+          var ed = Math.sqrt((q1[0] - q0[0]) * (q1[0] - q0[0]) + (q1[1] - q0[1]) * (q1[1] - q0[1])), ns = Math.max(1, Math.round(ed / .11));
+          for (pi = 0; pi < ns; pi++) {
+            var mx = q0[0] + (q1[0] - q0[0]) * (pi + .5) / ns, mz = q0[1] + (q1[1] - q0[1]) * (pi + .5) / ns, vx = .65 - mx, vz = .2 - mz, vl = Math.sqrt(vx * vx + vz * vz) || 1;
+            Ln([mx, 0, mz], [mx + vx / vl * .075, 0, mz + vz / vl * .075], .8);
+          }
+        }
+        for (k = 0; k < 18; k++) {
+          var sa1 = k * .349, cx1 = Math.cos(sa1), sz1 = Math.sin(sa1);
+          Ln([.65 + .42 * cx1, 0, .2 + .11 * sz1 + .0504 * cx1], [.65 + .48 * cx1, 0, .2 + .16 * sz1 + .0576 * cx1], .8);
+        }
+        /* виллы на воде вдоль южного берега, каждая на своём мостике */
+        for (k = 0; k < 10; k++) {
+          var vx0 = .22 + k * .125, vz0 = -.52 + .15 * (vx0 - .1);
+          put(0, 0, 0, 0, 1);
+          Ln([vx0, .01, vz0 + .03], [vx0, .01, vz0 - .08], .7);
+          put(vx0, .01, vz0 - .1, .1, 3); B([0, .022, 0], [.035, .022, .026]);
+        }
+        put(0, 0, 0, 0, 1);
+        /* булавки над ключевыми объектами */
+        put(0, 0, 0, 0, 1);
+        pl = [[-2.0, -.37], [-.75, -.3], [-.3, -.26], [0, -.56], [.65, .2], [.75, .72], [.7, -.34], [1.52, .52], [1.75, .3], [2.3, .24]];
+        for (k = 0; k < pl.length; k++) { var py = hgt(pl[k][0], pl[k][1]), ph0 = .34 + rnd(k, 34) * .2; Ln([pl[k][0], py + .05, pl[k][1]], [pl[k][0], py + ph0, pl[k][1]], 1.3); S([pl[k][0], py + ph0 + .04, pl[k][1]], .04, 22); }
+        return (ARM[kind] = { L: L, tot: tot });
+      }
+
+
+      /* площадка: два тонких круга на земле объединяют композицию */
+      put(-.2, 0, .1, 0, 1);
+      R([0, 0, 0], 2.75, 3.4); R([0, 0, 0], 2.0, 1.6);
+
+      /* автономный гольф-кар: небольшая обтекаемая капсула (2,5 м), колёса по углам, дверной проём, датчики на крыше */
+      put(1.25, 0, 1.1, .5, 1.5);
+      E([0, .98, 0], [1.25, .66, .7]);
+      E([0, 1.2, 0], [.92, .4, .705], .5);
+      for (sz = -1; sz <= 1; sz += 2) {
+        C([0, .5, sz * .7], [0, 1.5, sz * .7], .008, false, 10);
+        for (sx = -1; sx <= 1; sx += 2) {
+          C([sx * .86, .3, sz * .5], [sx * .86, .3, sz * .73], .3, true, 2.6);
+          C([sx * .86, .3, sz * .735], [sx * .86, .3, sz * .74], .16, true, 3);
+          C([sx * .98, 1.5, sz * .5], [sx * 1.08, 1.68, sz * .54], .022, false, 8); S([sx * 1.09, 1.7, sz * .54], .055, 4);
+        }
+      }
+
+      /* логистический робот: рука-манипулятор на низкой колёсной платформе, стоит между гуманоидом и гольф-каром */
+      put(-.95, 0, .55, .25, 5.5);
+      B([0, .14, 0], [.44, .05, .33]);
+      for (sx = -1; sx <= 1; sx += 2) for (sz = -1; sz <= 1; sz += 2) C([sx * .36, .05, sz * .25], [sx * .36, .05, sz * .31], .05, true, 2);
+      C([0, .19, 0], [0, .46, 0], .21); C([0, .3, 0], [0, .31, 0], .23, false, 14);
+      B([-.04, .6, 0], [.2, .13, .17]);
+      C([0, .74, -.21], [0, .74, .21], .15, true);
+      C([0, .74, 0], [-.27, 1.44, 0], .1); S([-.27, 1.44, 0], .1, .5);
+      C([-.27, 1.46, -.14], [-.27, 1.46, .14], .12, true);
+      C([-.27, 1.46, 0], [.58, 1.86, 0], .08); C([.2, 1.68, 0], [.21, 1.685, 0], .09, false, 14);
+      S([.6, 1.87, 0], .075, 1.2); C([.6, 1.87, 0], [.8, 1.8, 0], .05, false, 1.5);
+      C([.8, 1.8, 0], [.8, 1.62, 0], .04, false, 2); B([.8, 1.57, 0], [.08, .03, .07], 2);
+      C([.75, 1.54, -.05], [.75, 1.46, -.05], .012, false, 6); C([.85, 1.54, .05], [.85, 1.46, .05], .012, false, 6);
+
+      /* гуманоид: стройный, яйцевидная голова, отдельные суставы */
+      put(-.3, 0, -1.05, 1.15, 5.5);
+      S([0, 1.66, 0], .1); S([0, 1.72, -.01], .088); C([0, 1.47, 0], [0, 1.57, 0], .05);
+      B([0, 1.27, 0], [.1, .19, .19]); B([0, 1.1, 0], [.085, .05, .15]);
+      C([0, .99, 0], [0, 1.06, 0], .06); B([0, .94, 0], [.09, .055, .15]);
+      for (k = -1; k <= 1; k += 2) {
+        S([0, 1.42, k * .22], .075);
+        C([0, 1.4, k * .245], [0, 1.13, k * .27], .05); S([0, 1.1, k * .272], .043);
+        C([0, 1.07, k * .273], [.03, .86, k * .28], .042); B([.04, .76, k * .28], [.04, .07, .024]);
+        C([0, .88, k * .1], [0, .54, k * .1], .075); S([0, .51, k * .1], .06);
+        C([0, .48, k * .1], [0, .1, k * .1], .055); B([.04, .045, k * .1], [.13, .045, .05]);
+      }
+
+      /* робот-доставщик: короб со скруглённой крышкой на шести колёсах, высокий флажок */
+      put(-2.2, 0, -.3, .95, 1.1);
+      B([0, .35, 0], [.33, .13, .24]); B([0, .19, 0], [.3, .04, .22]);
+      B([0, .5, 0], [.34, .014, .25], 3); B([0, .53, 0], [.26, .012, .18], 2);
+      B([.335, .42, 0], [.004, .035, .1], 6);
+      for (sx = -1; sx <= 1; sx++) for (sz = -1; sz <= 1; sz += 2) C([sx * .21, .1, sz * .22], [sx * .21, .1, sz * .29], .1, true);
+      C([.1, .42, .25], [.06, 1.44, .25], .006, false, 26); B([.01, 1.5, .25], [.05, .06, .004], 6);
+
+      /* квадрокоптер с камерой: узкий корпус, четыре луча с винтами, камера на подвесе спереди */
+      put(-.75, 2.8, -.5, .9, 4.5);
+      B([0, 0, 0], [.15, .04, .06]);
+      for (sx = -1; sx <= 1; sx += 2) for (sz = -1; sz <= 1; sz += 2) {
+        C([sx * .1, .01, sz * .05], [sx * .21, .03, sz * .24], .013, false, 4);
+        C([sx * .21, .02, sz * .24], [sx * .21, .07, sz * .24], .024, true);
+        C([sx * .21, .075, sz * .24], [sx * .21, .078, sz * .24], .15, true, .35); R([sx * .21, .077, sz * .24], .15, 1);
+        if (sx > 0) C([sx * .21, .02, sz * .24], [sx * .21, -.08, sz * .24], .008, false, 6);
+      }
+      C([.13, -.04, 0], [.13, -.06, 0], .02, false, 3); S([.15, -.085, 0], .04, 1.5); C([.16, -.085, 0], [.21, -.085, 0], .026, true, 2);
+      return (ARM[kind] = { L: L, tot: tot });
+    }
+
+    /* для каждой точки — ближайшая точка «линии» сцены (берег, дороги, марина, кольца); к ней точку можно прижать.
+       Линии раскладываются по клеткам сетки, поиск идёт по соседним клеткам. */
+    function nearest(q, lim) {      /* lim — дальше этого расстояния до линии точка не притягивается (для объёмных моделей) */
+      var n = q.X.length, i, j, cell = .12, grid = {}, key, lines = 0;
+      q.NX = new Float32Array(q.X); q.NY = new Float32Array(q.Y); q.NZ = new Float32Array(q.Z);
+      for (i = 0; i < n; i++) if ((q.H[i] === 1 || q.H[i] >= 3) && q.H[i] !== 7) { key = Math.floor(q.X[i] / cell) + ',' + Math.floor(q.Z[i] / cell); (grid[key] || (grid[key] = [])).push(i); lines++; }
+      if (!lines) return;
+      for (i = 0; i < n; i++) {
+        if (q.H[i] === 1 || q.H[i] >= 3) continue;
+        var gx = Math.floor(q.X[i] / cell), gz = Math.floor(q.Z[i] / cell), best = -1, bd = 1e9;
+        for (var ring = 1; ring <= 6 && best < 0; ring++) for (var a = -ring; a <= ring; a++) for (var b = -ring; b <= ring; b++) {
+          var list = grid[(gx + a) + ',' + (gz + b)]; if (!list) continue;
+          for (j = 0; j < list.length; j++) { var t = list[j], dx = q.X[t] - q.X[i], dy = q.Y[t] - q.Y[i], dz = q.Z[t] - q.Z[i], d = dx * dx + dy * dy + dz * dz; if (d < bd) { bd = d; best = t; } }
+        }
+        if (best >= 0 && !(lim && bd > lim * lim)) { q.NX[i] = q.X[best]; q.NY[i] = q.Y[best]; q.NZ[i] = q.Z[best]; }
+      }
+    }
+    /* места точек для сцены считаются при первом обращении к ней; после загрузки остальные сцены
+       досчитываются по одной в паузах, чтобы первое переключение не подтормаживало */
+    var KINDS = ['me', 'robots', 'island', 'cern', 'globe', 'moscow', 'avia', 'spb'], warm = 0;
+    function use(kind) { if (!SC[kind]) fill(kind); var q = SC[kind]; TX = q.X; TY = q.Y; TZ = q.Z; TD = q.D; TH = q.H; NX = q.NX; NY = q.NY; NZ = q.NZ; MX = q.MX || null; MY = q.MY || null; MZ = q.MZ || null;
+      if (q.R == null) {
+        /* центр затухания — середина объёмов сцены (зданий), а не начало координат: у ЦЕРН, например, кампус стоит сбоку от кольца;
+           радиус — полтора среднеквадратичных расстояния до этого центра, то есть примерно край сцены без оглядки на отдельные далёкие точки */
+        var rs = 0, ri, rn = 0, rcx = 0, rcz = 0, rall = false;
+        for (ri = 0; ri < q.X.length; ri++) if (q.H[ri] === 0) { rcx += q.X[ri]; rcz += q.Z[ri]; rn++; }
+        if (rn < 50) { rall = true; rn = rcx = rcz = 0; for (ri = 0; ri < q.X.length; ri++) { rcx += q.X[ri]; rcz += q.Z[ri]; rn++; } }
+        q.CX = rcx / Math.max(1, rn); q.CZ = rcz / Math.max(1, rn); rn = 0;
+        for (ri = 0; ri < q.X.length; ri++) if (rall || q.H[ri] === 0) { rs += (q.X[ri] - q.CX) * (q.X[ri] - q.CX) + (q.Z[ri] - q.CZ) * (q.Z[ri] - q.CZ); rn++; }
+        q.R = 1.5 * Math.sqrt(rs / Math.max(1, rn)) || 1;
+      }
+      RAD = q.R; FCX = q.CX; FCZ = q.CZ; }
+    function targets() {
+      SC = {};
+      if (!has(cur)) { var lost = cur; cur = want = 'robots'; morph = 0; goal = 0; if (pinned === lost) load(lost, function () { if (pinned === lost && has(lost)) { cur = want = lost; use(cur); goal = 1; } }); }   /* набор стал мал (экран расширили) — пока догружается полный, показываем сферу */
+      use(cur);
+      clearTimeout(warm);
+      (function next() {
+        warm = setTimeout(function () {
+          for (var w = 0; w < KINDS.length; w++) if (!SC[KINDS[w]] && has(KINDS[w])) { fill(KINDS[w]); use(cur); next(); return; }
+        }, 350);
+      })();
+    }
+
+    function fill(kind) {
+      if (kind === 'globe') {
+        var gn = PTS.length, graw = atob(GP.b64), gq, RAD = Math.PI / 180, L0 = -30 * RAD;
+        /* долгота и широта → точка на шаре радиуса r; к зрителю повёрнут меридиан 30° з. д. */
+        function gxyz(lon, lat, r) { var ff = lat * RAD, ll = lon * RAD - L0; return [Math.cos(ff) * Math.sin(ll) * r, Math.sin(ff) * r, -Math.cos(ff) * Math.cos(ll) * r]; }
+        function gpt(j) { var o = j * 4; return gxyz((graw.charCodeAt(o) + graw.charCodeAt(o + 1) * 256) / 65535 * 360 - 180, (graw.charCodeAt(o + 2) + graw.charCodeAt(o + 3) * 256) / 65535 * 180 - 90, 1); }
+        /* отели: Калифорния, Нью-Йорк, Лондон, Барселона, Прага, Финляндия, Санкт-Петербург, Москва, Южная Африка */
+        var CT = [[-118.24, 34.05], [-74.0, 40.71], [-.13, 51.51], [2.17, 41.39], [14.44, 50.08], [24.94, 60.17], [30.33, 59.93], [37.62, 55.75], [18.42, -33.92]];
+        var LK = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [2, 5], [3, 4], [3, 7], [4, 5], [4, 6], [4, 7], [5, 6], [6, 7], [5, 7], [1, 5], [8, 3], [8, 2], [8, 7], [8, 1]];
+        var GCT = [], LA = [], lsum = 0, c0;
+        for (c0 = 0; c0 < CT.length; c0++) GCT.push(gxyz(CT[c0][0], CT[c0][1], 1));
+        for (c0 = 0; c0 < LK.length; c0++) { var pa = GCT[LK[c0][0]], pb = GCT[LK[c0][1]], an = Math.acos(Math.max(-1, Math.min(1, pa[0] * pb[0] + pa[1] * pb[1] + pa[2] * pb[2]))); lsum += an + .15; LA.push([an, lsum]); }
+        TX = new Float32Array(gn); TY = new Float32Array(gn); TZ = new Float32Array(gn); TD = new Float32Array(gn); TH = new Float32Array(gn);
+        for (gq = 0; gq < gn; gq++) {
+          var gu = rnd(gq, 3), g1 = rnd(gq, 5), g2 = rnd(gq, 6), g3 = rnd(gq, 8), gp, gk = 0;
+          if (gu < .3) { gp = gpt(Math.floor(g1 * GP.nl)); gk = 0; }                                   /* суша */
+          else if (gu < .62) { gp = gpt(GP.nl + Math.floor(g1 * GP.nc)); gk = 3; }                       /* берега */
+          else if (gu < .685) { var ga = 6.2832 * g1, gr = 1.004 + .02 * g2 * g2; gp = [gr * Math.cos(ga), gr * Math.sin(ga), 0]; gk = 5; }   /* контур шара: кольцо, всегда повёрнутое к зрителю */
+          else if (gu < .72) { gp = g2 < .5 ? gxyz(g1 * 360 - 180, [-60, -30, 0, 30, 60][Math.floor(g3 * 5)], 1) : gxyz(Math.floor(g3 * 12) * 30 - 180, g1 * 160 - 80, 1); gk = 2; }   /* сетка */
+          else if (gu < .785) {                                                                            /* узлы-отели: плотные шарики */
+            var gc = GCT[Math.floor(g1 * GCT.length)], bz = 1 - 2 * g2, bq = Math.sqrt(1 - bz * bz), ba = 6.2832 * g3, br = .03 * Math.pow(rnd(gq, 9), .5);
+            gp = [gc[0] * 1.015 + br * bq * Math.cos(ba), gc[1] * 1.015 + br * bz, gc[2] * 1.015 + br * bq * Math.sin(ba)]; gk = 4;
+          } else {                                                                                        /* дуги между отелями, приподняты над поверхностью */
+            var gl0 = g1 * lsum, li = 0; while (li < LA.length - 1 && LA[li][1] < gl0) li++;
+            var A0 = GCT[LK[li][0]], B0 = GCT[LK[li][1]], ang0 = LA[li][0], sn0 = Math.sin(ang0) || 1, ka = Math.sin((1 - g2) * ang0) / sn0, kb = Math.sin(g2 * ang0) / sn0, rr0 = 1.02 + .16 * Math.sin(Math.PI * g2) * Math.min(1, ang0);
+            gp = [(A0[0] * ka + B0[0] * kb) * rr0, (A0[1] * ka + B0[1] * kb) * rr0, (A0[2] * ka + B0[2] * kb) * rr0]; gk = 4;
+          }
+          TX[gq] = gp[0]; TY[gq] = gp[1]; TZ[gq] = gp[2]; TH[gq] = gk; TD[gq] = rnd(gq, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      if (kind === 'me') {
+        var pn = PTS.length, praw = atob(PP.b64), pq, po, pk = PP.w / PP.h;
+        TX = new Float32Array(pn); TY = new Float32Array(pn); TZ = new Float32Array(pn); TD = new Float32Array(pn); TH = new Float32Array(pn);
+        for (pq = 0; pq < pn; pq++) {
+          po = (pq % PP.n) * 4;
+          /* рисунок стоит вертикально: высота 2 единицы, центр в нуле; лёгкая глубина, чтобы при повороте лист не был плоским */
+          TX[pq] = ((praw.charCodeAt(po) + praw.charCodeAt(po + 1) * 256) / 65535 - .5) * 2 * pk;
+          TY[pq] = (.5 - (praw.charCodeAt(po + 2) + praw.charCodeAt(po + 3) * 256) / 65535) * 2;
+          TZ[pq] = (rnd(pq, 16) - .5) * .05;
+          TH[pq] = 0;
+          TD[pq] = rnd(pq, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      if (kind === 'cern') {
+        var cn0 = PTS.length, craw = atob(CP.b64), cq, co, cf;
+        TX = new Float32Array(cn0); TY = new Float32Array(cn0); TZ = new Float32Array(cn0); TD = new Float32Array(cn0); TH = new Float32Array(cn0);
+        for (cq = 0; cq < cn0; cq++) {
+          co = (cq % CP.n) * 6; cf = craw.charCodeAt(co + 5);
+          /* километры → единицы сцены, север уходит вдаль; высоты корпусов преувеличены вчетверо, тоннели чуть ниже земли */
+          TX[cq] = (CP.mn[0] + (craw.charCodeAt(co) + craw.charCodeAt(co + 1) * 256) / 65535 * (CP.mx[0] - CP.mn[0]) + .12) / 1.2;
+          TZ[cq] = (CP.mn[1] + (craw.charCodeAt(co + 2) + craw.charCodeAt(co + 3) * 256) / 65535 * (CP.mx[1] - CP.mn[1]) - .78) / 1.2;
+          TY[cq] = cf === 3 ? -.03 : craw.charCodeAt(co + 4) / 255 * CP.hm / 1000 / 1.2 * 4;
+          TH[cq] = cf === 3 ? 4 : cf === 2 ? 3 : cf === 1 ? 0 : cf === 4 ? 1 : 2;   /* 4 — рёбра корпусов (контур крыши, вертикальные углы, контур основания): чёткие линии, рисуются всегда */
+          TD[cq] = rnd(cq, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      if (kind === 'avia' || kind === 'spb') {
+        /* авиазавод и Петербург хранятся одинаково: x, z в километрах, высота, вид точки (0 фон, 1 здания, 2 акцентные линии, 3 вода) */
+        var AD = kind === 'spb' ? SPB : AP, azs = kind === 'spb' ? 0 : .2, ahx = kind === 'spb' ? 2 : 5, adv = kind === 'spb' ? 3.3 : 1.45;   /* Петербург — весь исторический центр, 14 × 10 км: масштаб мельче */
+        var an = PTS.length, araw = atob(AD.b64), aq, ao, af;
+        TX = new Float32Array(an); TY = new Float32Array(an); TZ = new Float32Array(an); TD = new Float32Array(an); TH = new Float32Array(an);
+        for (aq = 0; aq < an; aq++) {
+          ao = (aq % AD.n) * 6; af = araw.charCodeAt(ao + 5);
+          /* километры → единицы сцены, север уходит вдаль; высоты корпусов преувеличены в пять раз */
+          TX[aq] = (AD.mn[0] + (araw.charCodeAt(ao) + araw.charCodeAt(ao + 1) * 256) / 65535 * (AD.mx[0] - AD.mn[0])) / adv;
+          TZ[aq] = (AD.mn[1] + (araw.charCodeAt(ao + 2) + araw.charCodeAt(ao + 3) * 256) / 65535 * (AD.mx[1] - AD.mn[1]) + azs) / adv;
+          TY[aq] = araw.charCodeAt(ao + 4) / 255 * AD.hm / 1000 / adv * ahx;
+          TH[aq] = af === 2 ? 3 : af === 3 ? 4 : af === 1 ? 0 : af === 4 ? 1 : af === 5 ? 6 : af === 6 ? 7 : af === 7 ? 8 : 2;   /* 4 — рёбра корпусов: чёткие линии, рисуются всегда */
+          TD[aq] = rnd(aq, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      if (kind === 'moscow') {
+        var mm = PTS.length, mraw = atob(MP.b64), mq, mo, mf;
+        TX = new Float32Array(mm); TY = new Float32Array(mm); TZ = new Float32Array(mm); TD = new Float32Array(mm); TH = new Float32Array(mm);
+        for (mq = 0; mq < mm; mq++) {
+          mo = (mq % MP.n) * 5; mf = mraw.charCodeAt(mo + 4);
+          /* километры → единицы сцены, север уходит вдаль; парки слегка приподняты облаком, вода чуть ниже земли */
+          TX[mq] = (MP.mn[0] + (mraw.charCodeAt(mo) + mraw.charCodeAt(mo + 1) * 256) / 65535 * (MP.mx[0] - MP.mn[0])) / 9.5;
+          TZ[mq] = (MP.mn[1] + (mraw.charCodeAt(mo + 2) + mraw.charCodeAt(mo + 3) * 256) / 65535 * (MP.mx[1] - MP.mn[1])) / 9.5;
+          TY[mq] = mf === 1 ? .012 + .06 * rnd(mq, 16) * rnd(mq, 17) : mf === 3 ? -.012 : 0;
+          TH[mq] = mf === 2 ? 3 : mf === 3 ? 4 : mf === 1 ? 0 : 2;
+          TD[mq] = rnd(mq, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      if (kind === 'island' && IP) {
+        var m = PTS.length, raw = atob(IP.b64), q, o, gx, gy, gz;
+        TX = new Float32Array(m); TY = new Float32Array(m); TZ = new Float32Array(m); TD = new Float32Array(m); TH = new Float32Array(m);
+        for (q = 0; q < m; q++) {
+          o = (q % IP.n) * 6;
+          gx = IP.mn[0] + (raw.charCodeAt(o) + raw.charCodeAt(o + 1) * 256) / 65535 * (IP.mx[0] - IP.mn[0]);
+          gz = IP.mn[2] + (raw.charCodeAt(o + 2) + raw.charCodeAt(o + 3) * 256) / 65535 * (IP.mx[2] - IP.mn[2]);
+          gy = IP.mn[1] + raw.charCodeAt(o + 4) / 255 * (IP.mx[1] - IP.mn[1]);
+          /* метры → единицы сцены; север уходит вдаль, высоты слегка преувеличены; размытие добавляется при отрисовке */
+          var fl = raw.charCodeAt(o + 5); TH[q] = fl === 3 ? 4 : fl === 2 ? 3 : fl === 1 ? 0 : 2;
+          TX[q] = gx / 500; TY[q] = Math.max(0, gy) / 500 * 2.4; TZ[q] = -gz / 500;
+          TD[q] = rnd(q, 7);
+        }
+        SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH }; nearest(SC[kind]);
+        return;
+      }
+      var n = PTS.length, A = arm(kind), i, hf = kind === 'cern' ? .32 : kind === 'island' ? .2 : .34, soft = kind === 'cern';
+      TX = new Float32Array(n); TY = new Float32Array(n); TZ = new Float32Array(n); TD = new Float32Array(n); TH = new Float32Array(n);
+      var NMX = new Float32Array(n), NMY = new Float32Array(n), NMZ = new Float32Array(n), m0, m1, m2;
+      for (i = 0; i < n; i++) {
+        m0 = m1 = m2 = 0;
+        var pick = rnd(i, 3) * A.tot, o = 0, P0 = A.L[0];
+        for (; o < A.L.length; o++) { P0 = A.L[o]; pick -= P0.w; if (pick <= 0) break; }
+        var u1 = rnd(i, 5), u2 = rnd(i, 6), u3 = rnd(i, 8), u4 = rnd(i, 9), ph = 6.2832 * u2;
+        if (P0.t3) {
+          /* треугольник: равномерно по площади */
+          var ta = u1, tb2 = u2; if (ta + tb2 > 1) { ta = 1 - ta; tb2 = 1 - tb2; }
+          var A0 = P0.t3[0], B0 = P0.t3[1], C1 = P0.t3[2];
+          TX[i] = A0[0] + (B0[0] - A0[0]) * ta + (C1[0] - A0[0]) * tb2; TY[i] = A0[1] + (B0[1] - A0[1]) * ta + (C1[1] - A0[1]) * tb2; TZ[i] = A0[2] + (B0[2] - A0[2]) * ta + (C1[2] - A0[2]) * tb2;
+        } else if (P0.gc) {
+          /* облако: точки внутри приплюснутого эллипсоида, гуще к центру, только над землёй */
+          var cz = 1 - 2 * u1, cq = Math.sqrt(1 - cz * cz), cr = Math.pow(u3, .6);
+          TX[i] = P0.gc[0] + P0.h[0] * cr * cq * Math.cos(ph); TY[i] = P0.gc[1] + P0.h[1] * cr * Math.abs(cz); TZ[i] = P0.gc[2] + P0.h[2] * cr * cq * Math.sin(ph);
+        } else if (P0.pg && P0.pg !== 1) {
+          /* случайное место внутри произвольного контура */
+          var qx = 0, qz = 0;
+          for (var t2 = 0; t2 < 12; t2++) { qx = P0.bb[0] + (P0.bb[1] - P0.bb[0]) * rnd(i, 20 + t2 * 2); qz = P0.bb[2] + (P0.bb[3] - P0.bb[2]) * rnd(i, 21 + t2 * 2); if (inPoly(P0.pg, qx, qz)) break; }
+          TX[i] = qx; TY[i] = 0; TZ[i] = qz;
+        } else if (P0.pg) {
+          /* случайное место внутри контура берега: несколько попыток, высота — по рельефу */
+          var gx = 0, gz = 0;
+          for (var tr = 0; tr < 28; tr++) { gx = -2.75 + 5.5 * rnd(i, 20 + tr * 2); gz = -.65 + 1.47 * rnd(i, 21 + tr * 2); if (onIsle(gx, gz)) break; }
+          if (!onIsle(gx, gz)) { gx = 2.1; gz = .25; }
+          TX[i] = gx; TY[i] = hgt(gx, gz); TZ[i] = gz;
+        } else if (P0.rc) {
+          var ra = 6.2832 * u1, rr0 = P0.R + (u2 - .5) * 2 * P0.tb;
+          TX[i] = P0.rc[0] + rr0 * Math.cos(ra); TY[i] = P0.rc[1] + (P0.tb > .01 ? (u3 - .5) * 2 * P0.tb : 0); TZ[i] = P0.rc[2] + rr0 * Math.sin(ra) * P0.kz;
+        } else if (P0.ec) {
+          var ez = 1 - 2 * u1, eq = Math.sqrt(1 - ez * ez), e0 = eq * Math.cos(ph), e2 = eq * Math.sin(ph), eh = P0.h;
+          var en = Math.pow(Math.pow(Math.abs(e0 / eh[0]), 4) + Math.pow(Math.abs(ez / eh[1]), 4) + Math.pow(Math.abs(e2 / eh[2]), 4), -.25);
+          e0 *= en; e2 *= en;
+          TX[i] = P0.ec[0] + e0 * P0.yc + e2 * P0.ys; TY[i] = P0.ec[1] + ez * en; TZ[i] = P0.ec[2] + e2 * P0.yc - e0 * P0.ys;
+          var l0 = Math.pow(e0, 3) / Math.pow(eh[0], 4), l2 = Math.pow(e2, 3) / Math.pow(eh[2], 4);
+          m0 = l0 * P0.yc + l2 * P0.ys; m1 = Math.pow(ez * en, 3) / Math.pow(eh[1], 4); m2 = l2 * P0.yc - l0 * P0.ys;
+        } else if (P0.bc) {
+          var h = P0.h, q = [u1 * 2 - 1, u2 * 2 - 1, rnd(i, 10) * 2 - 1], sg = u3 < .5 ? -1 : 1;
+          if (u4 < .3) {                               /* ребро: одна координата свободна, две другие на краях */
+            var fr = Math.floor(u1 * 3) % 3, bits = Math.floor(u2 * 4);
+            q[(fr + 1) % 3] = bits & 1 ? 1 : -1; q[(fr + 2) % 3] = bits & 2 ? 1 : -1;
+          } else {                                     /* грань: выбирается по площади */
+            var a0 = h[1] * h[2], a1 = h[0] * h[2], a2 = h[0] * h[1], pk = rnd(i, 11) * (a0 + a1 + a2);
+            var fi = pk < a0 ? 0 : pk < a0 + a1 ? 1 : 2; q[fi] = sg;
+            if (fi === 1) m1 = sg; else { var f0 = fi === 0 ? sg : 0, f2 = fi === 2 ? sg : 0; m0 = f0 * P0.yc + f2 * P0.ys; m2 = f2 * P0.yc - f0 * P0.ys; }
+          }
+          var bx = q[0] * h[0], bz = q[2] * h[2];
+          TX[i] = P0.bc[0] + bx * P0.yc + bz * P0.ys; TY[i] = P0.bc[1] + q[1] * h[1]; TZ[i] = P0.bc[2] + bz * P0.yc - bx * P0.ys;
+        } else if (P0.c) {
+          var zz = 1 - 2 * u1, rr = Math.sqrt(1 - zz * zz);
+          TX[i] = P0.c[0] + P0.r * rr * Math.cos(ph); TY[i] = P0.c[1] + P0.r * zz; TZ[i] = P0.c[2] + P0.r * rr * Math.sin(ph);
+          m0 = rr * Math.cos(ph); m1 = zz; m2 = rr * Math.sin(ph);
+        } else {
+          var a = P0.a, b = P0.b, L1 = P0.len || 1, nx = (b[0] - a[0]) / L1, ny = (b[1] - a[1]) / L1, nz = (b[2] - a[2]) / L1;
+          var hx = Math.abs(ny) < .9 ? 0 : 1, hy = Math.abs(ny) < .9 ? 1 : 0;
+          var ux = -nz * hy, uy = nz * hx, uz = nx * hy - ny * hx, ul = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1;
+          ux /= ul; uy /= ul; uz /= ul;
+          var wx = ny * uz - nz * uy, wy = nz * ux - nx * uz, wz = nx * uy - ny * ux;
+          var t = u1, rad = P0.r;
+          var cap = u3 < P0.capf;
+          if (cap) { t = u1 < .5 ? 0 : 1; rad = P0.r * Math.sqrt(u4); }
+          var cs = Math.cos(ph) * rad, sn = Math.sin(ph) * rad;
+          if (cap) { m0 = nx; m1 = ny; m2 = nz; } else if (!P0.ln) { m0 = ux * cs + wx * sn; m1 = uy * cs + wy * sn; m2 = uz * cs + wz * sn; }
+          TX[i] = a[0] + (b[0] - a[0]) * t + ux * cs + wx * sn; TY[i] = a[1] + (b[1] - a[1]) * t + uy * cs + wy * sn; TZ[i] = a[2] + (b[2] - a[2]) * t + uz * cs + wz * sn;
+        }
+        /* вид точки: 1 — чёткая линия или кольцо (не размывается), 0 — обычная; размытие добавляется при отрисовке */
+        if (P0.arch && TY[i] < 0) TY[i] = -TY[i];       /* арочный ангар: нижняя половина цилиндра зеркалится наверх */
+        TH[i] = P0.k || (P0.ln || (P0.rc && !soft) ? 1 : P0.bg ? 2 : 0);   /* k — явно заданный вид: 3 — линии-акценты, 4 — вода */
+        TD[i] = rnd(i, 7);
+        var ml = Math.sqrt(m0 * m0 + m1 * m1 + m2 * m2);
+        if (ml > 0) { NMX[i] = m0 / ml; NMY[i] = m1 / ml; NMZ[i] = m2 / ml; }
+      }
+      SC[kind] = { X: TX, Y: TY, Z: TZ, D: TD, H: TH, MX: NMX, MY: NMY, MZ: NMZ }; nearest(SC[kind], .12);   /* роботы: к линиям прижимаются только точки рядом с ними, сами модели с места не сдвигаются */
+    }
+
+    function setup() {
+      var d = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = innerWidth; H = innerHeight;
+      c.width = W * d; c.height = H * d;
+      x.setTransform(d, 0, 0, d, 0, 0);
+      build();
+    }
+
+    function draw(ms) {
+      if (last === null) last = ms;
+      var rdt = Math.max(0, Math.min(.1, (ms - last) / 1000));
+      clock += rdt * P.speed; last = ms;
+      if (still) morph = goal; else { morph += (goal - morph) * (1 - Math.exp(-rdt * 4.5)); if (Math.abs(goal - morph) < .001) morph = goal; }
+      var t = clock, k = W < 720 ? .85 : 1, i;
+      var cx = W * P.x, cy = H * P.y, R = H * P.size, b = P.breathe;
+      var ry = t * .12, rx = .35 + Math.sin(t * .07) * .2;
+      var cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+      /* положение каждой точки на экране */
+      for (i = 0; i < PTS.length; i++) {
+        var p = PTS[i];
+        var d = 1 + b * (.16 * Math.sin(3 * p[0] + t * .6) * Math.sin(3 * p[1] + t * .45) + .1 * Math.sin(4 * p[2] - t * .5 + 2 * p[0]));
+        var px = p[0] * d, py = p[1] * d, pz = p[2] * d;
+        var x1 = px * cY + pz * sY, z1 = pz * cY - px * sY;
+        var y1 = py * cX - z1 * sX, z2 = py * sX + z1 * cX;
+        var f = 3 / (3 + z2);
+        SX[i] = cx + x1 * R * f; SY[i] = cy + y1 * R * f; NR[i] = 1 - (z2 + 1.3) / 2.6; SZ[i] = 1;
+      }
+      /* парк роботов: точки переезжают со сферы на модели, каждая со своей задержкой; сцена слегка покачивается влево-вправо,
+         смотрим чуть сверху, с высоты 1,75 м, точки облака вокруг форм мельче и бледнее */
+      if (morph > 0) {
+        /* роботы: вид чуть сверху, сцена покачивается; коллайдер: вид сверху под углом, медленно вращается;
+           остров: вид сверху, как на макете, плавно поворачивается туда-обратно;
+           Москва: вид сверху под углом, очень медленно вращается */
+        var cn = cur === 'cern', isl = cur === 'island', mk = cur === 'moscow', av = cur === 'avia' || cur === 'spb', pm = cur === 'me', gl = cur === 'globe', v = V[cur], tt = ms / 1000;
+        var ang = v.turn + (v.swing > 0 ? v.swing * Math.sin(tt * v.speed) : tt * v.speed), ca = Math.cos(ang), sa = Math.sin(ang);
+        var ct = Math.cos(v.tilt), st = Math.sin(v.tilt), ey = cn || mk || pm || gl ? 0 : isl ? .1 : av ? 0 : 1.75, pd = cn || isl || mk || av || pm || gl ? 10 : 8, dk = gl ? .34 : cn ? .14 : isl || mk ? .1 : av ? .09 : .13;
+        var pk = v.persp == null ? 1 : v.persp; pd = pk > .001 ? pd / pk : 1e9;   /* перспектива: камера ближе — сильнее; в центре сцены масштаб не меняется */
+        var sc = (gl ? Math.min(H * .34, W * .2) : pm ? Math.min(H * .68, W * .4) : av ? Math.min(H * .4, W * .2) : cn ? Math.min(H * .294, W * .204) : mk ? Math.min(H * .16, W * .1) : isl ? Math.min(H * .2, W * .096) : Math.min(H * .2, W * .105)) * v.scale, ox = W * v.x, oy = H * v.y;
+        if (W < 720) { var wy = window.sphere && window.sphere.my; sc *= 2 * (pm ? .9 : av ? .6 : cn ? .42 : mk ? .55 : isl ? .66 : gl ? .55 : .65); ox = W * .5; oy = H * ((wy || .34) + (pm || av || cn || gl ? 0 : mk ? -.02 : isl ? -.025 : -.05)); }   /* размеры и поправки по высоте подобраны так, чтобы сцена помещалась в верхней трети экрана */   /* телефон: сцена вдвое крупнее, по центру свободного места над текстом (my задаёт скрипт страниц) */
+        var md = W < 720 ? (pm ? 1.25 : .68) : 1;   /* телефон: сцены мельче, поэтому и точки мельче — иначе сливаются; у портрета, наоборот, чуть плотнее */
+        /* Петербург покачивается вокруг Благовещенского моста (моста Лейтенанта Шмидта), а не вокруг центра карты:
+           мост — 0,54 км западнее и 1,55 км южнее начала координат сцены. В среднем положении картинка та же, что и без этого. */
+        var pvx = 0, pvz = 0, pvax = 0, pvaz = 0;
+        if (cur === 'spb') { pvx = -.164; pvz = -.47; var pvc = Math.cos(v.turn), pvs = Math.sin(v.turn); pvax = pvx * pvc + pvz * pvs; pvaz = pvz * pvc - pvx * pvs; }
+        for (i = 0; i < PTS.length; i++) {
+          var e = morph * 1.6 - TD[i] * .6;
+          if (e <= 0) continue;
+          if (e > 1) e = 1;
+          e = e * e * (3 - 2 * e);
+          /* часть точек остаётся в сфере, часть уходит в облако вокруг формы, остальные встают в форму с небольшим размытием */
+          var kf = TH[i], r1 = Q1[i], crisp = kf === 1 || kf >= 3;   /* 1 — чёткая линия, 3 — берег и дороги острова, 4 — марина, 5 — контур шара, 6 — круги радиусов (приглушённая линия), 7 — россыпь точек на воде (разного размера и яркости), 8 — дороги фоном (тонкая тусклая линия) */
+          if (!crisp && r1 < v.free) continue;
+          var cl = !crisp && r1 < v.free + v.halo, off = kf === 1 ? 0 : kf >= 3 ? v.jitter * Q2[i] * .5 : cl ? v.spread * (.1 + .9 * Q2[i] * Q2[i]) : v.jitter * Q2[i];
+          var eg = crisp ? 0 : v.edge;                /* прижатие к ближайшей линии */
+          var bx = TX[i] + (NX[i] - TX[i]) * eg + UX[i] * off, by = TY[i] + (NY[i] - TY[i]) * eg + UY[i] * off, bz = TZ[i] + (NZ[i] - TZ[i]) * eg + UZ[i] * off;
+          var ax = (bx - pvx) * ca + (bz - pvz) * sa + pvax, az = (bz - pvz) * ca - (bx - pvx) * sa + pvaz, ay = ey - by;
+          var ay2 = ay * ct - az * st, az2 = ay * st + az * ct;
+          if (kf === 5) { ax = bx; ay2 = -by; az2 = 0; }      /* вид 5 — контур шара: всегда лицом к зрителю */
+          var pq = pd + az2; if (pq < pd * .25) pq = pd * .25;   /* при сильной перспективе ближние точки не уходят за камеру */
+          var pf = pd / pq;
+          var tn = .6 - az2 * dk; if (tn < .1) tn = .1; else if (tn > 1) tn = 1;
+          var rimS = 1;
+          if (MX && v.rim > 0 && kf === 0 && !cl) {
+            var qx0 = MX[i], qy0 = MY[i], qz0 = MZ[i];
+            if (qx0 || qy0 || qz0) { var rn = 1 - Math.abs(-qy0 * st + (qz0 * ca - qx0 * sa) * ct); rn = rn * rn * rn; tn *= (1 - .7 * v.rim) + 2.6 * v.rim * rn; rimS = 1 + .45 * v.rim * rn; }
+            else tn *= 1 + .5 * v.rim;                 /* рёбра коробок всегда считаются профилем */
+          }
+          if (cl || kf === 2) tn = .06 + tn * .22; else if (kf === 3) tn *= v.accent; else if (kf === 5) tn = .5 * v.accent; else if (kf === 4) tn *= v.marina; else if (kf === 6) tn = .12 * v.accent; else if (kf === 7) tn = (.05 + .45 * Q2[i] * Q2[i]) * Math.min(1.5, v.marina / 2); else if (kf === 8) tn = .06 + tn * .22; else if (kf === 0 || (kf === 1 && (cn || av))) tn *= v.build;
+          if (tn > 1) tn = 1;
+          if (mk && kf === 4) tn *= 2;   /* Москва: река вдвое ярче остальных линий (выше обычного потолка яркости), точки реки крупнее — см. ниже */
+          if (v.fade > 0 && (kf === 0 || kf === 2 || kf === 4 || kf === 7 || kf === 8 || ((cn || av) && kf === 1))) { var fr = Math.sqrt((bx - FCX) * (bx - FCX) + (bz - FCZ) * (bz - FCZ)) / RAD; fr = fr < .2 ? 0 : fr > 1 ? 1 : (fr - .2) / .8; var fg = 1 - v.fade * Math.pow(fr, 1.3); tn *= fg < .08 ? .08 : fg; }   /* затухание от центра к краям: середина сцены в полную яркость, дальше плавно гаснет; акцентные линии (контуры, дороги) не трогаем — силуэт остаётся */
+          if (kf === 3 && cur === 'spb' && TY[i] > .012) { var ag = 1 - (TY[i] - .012) / .352; tn *= ag > 0 ? Math.pow(ag, 1.5) : 0; }   /* Петербург: вертикальные оси проектов гаснут кверху — яркие у основания, вверху растворяются */
+          SZ[i] = (1 + ((cl || kf === 2 ? v.dotHalo : kf === 7 ? v.dotHalo * (.5 + Q2[i]) : kf === 8 ? v.dot : kf >= 3 ? v.dot * v.accentDot : v.dot) - 1) * e) * (1 + (rimS - 1) * e) * (1 + (md - 1) * e) * (mk && kf === 4 ? 1 + .3 * e : 1) * (cur === 'spb' && kf === 4 ? 1 + .55 * e : 1);   /* Петербург: точки берегов крупнее — линия воды читается первой */
+          SX[i] += (ox + ax * sc * pf - SX[i]) * e; SY[i] += (oy + ay2 * sc * pf - SY[i]) * e; NR[i] += (tn - NR[i]) * e;
+        }
+      }
+      /* показанные положения догоняют расчётные: при смене сцены точки не прыгают, а перелетают */
+      var fk = fresh || still ? 1 : 1 - Math.exp(-rdt * 8); fresh = false;
+      for (i = 0; i < PTS.length; i++) { DX[i] += (SX[i] - DX[i]) * fk; DY[i] += (SY[i] - DY[i]) * fk; }
+      x.clearRect(0, 0, W, H);
+      /* связи: три слоя по глубине, ближние ярче */
+      if (EDGES.length) {
+        x.strokeStyle = '#F3EEE8'; x.lineWidth = .7;
+        for (var band = 0; band < 3; band++) {
+          x.globalAlpha = Math.min(1, (.05 + .16 * band) * k * P.alpha);
+          x.beginPath();
+          for (i = 0; i < EDGES.length; i += 2) {
+            var a = EDGES[i], e = EDGES[i + 1], nr = (NR[a] + NR[e]) / 2;
+            if ((nr < .36 ? 0 : nr < .62 ? 1 : 2) !== band) continue;
+            x.moveTo(SX[a], SY[a]); x.lineTo(SX[e], SY[e]);
+          }
+          x.stroke();
+        }
+      }
+      /* точки: каждая попадает в одну из 16 ступеней яркости (отдельно обычные и акцентные), и вся ступень
+         рисуется одной заливкой — вместо тысяч отдельных заливок со сменой прозрачности на каждую точку */
+      var NB = 16, lum = k * P.alpha * (1 + morph * V[cur].bright), n = PTS.length, bk;
+      if (!BKI || BKI.length !== n) BKI = new Uint8Array(n);
+      for (i = 0; i < n; i++) {
+        var acc = PTS[i][3] ? 1 : 0, al = (.1 + .55 * NR[i]) * lum * (acc ? 1.5 : 1);
+        if (al <= .004) { BKI[i] = 255; continue; }
+        bk = al >= 1 ? NB - 1 : Math.floor(al * NB);
+        BKI[i] = bk + acc * NB;
+      }
+      for (bk = 0; bk < NB * 2; bk++) {
+        var any = false;
+        for (i = 0; i < n; i++) {
+          if (BKI[i] !== bk) continue;
+          if (!any) { any = true; x.fillStyle = bk < NB ? '#F3EEE8' : '#F4A982'; x.globalAlpha = (bk % NB + .6) / NB; x.beginPath(); }
+          var s = (NR[i] > .55 ? 2.2 : 1.4) * P.dot * SZ[i];
+          x.rect(DX[i], DY[i], s, s);
+        }
+        if (any) x.fill();
+      }
+      x.globalAlpha = 1;
+    }
+
+    function frame(ms) { draw(ms); raf = requestAnimationFrame(frame); }
+    function start() { if (still) { clock = 20; draw(0); } else if (!raf) raf = requestAnimationFrame(frame); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; last = null; }
+
+    defaults(); setup(); start();
+    addEventListener('resize', function () { setup(); if (still) draw(0); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+
+    /* для страницы настройки: доступ к параметрам снаружи */
+    window.sphere = { P: P, reset: function () { defaults(); build(); }, build: build, redraw: function () { if (still) draw(0); },
+      V: V, DEF: DEF, debug: false, onPick: null,
+      pin: function (kind) {
+        pinned = kind || null;
+        if (pinned && has(pinned)) { cur = want = pinned; use(cur); goal = 1; }
+        else if (pinned) { goal = 0; load(pinned, function () { if (pinned === kind && has(kind)) { cur = want = kind; use(cur); goal = 1; if (still) draw(0); } }); }   /* данных ещё нет: точки пока возвращаются в сферу, сцена соберётся, как только файл придёт */
+        else { want = cur; goal = 0; }
+        if (still) draw(0);
+      },
+      /* заранее подгрузить и просчитать сцену соседней страницы */
+      preload: function (kind) { if (kind && !has(kind)) load(kind, function () { setTimeout(function () { if (has(kind) && !SC[kind]) { fill(kind); use(cur); } }, 250); }); },
+      morph: function (v, kind) {
+        kind = kind || 'robots';
+        if (pinned) return;                       /* сцена закреплена кликом в режиме отладки */
+        if (v) {
+          if (!has(kind)) { load(kind); return; }
+          cur = want = kind; use(cur); goal = 1;
+        } else if (kind === cur || kind === want) { want = cur; goal = 0; }
+        if (still) draw(0);
+      } };
+
+    /* наведение на проект собирает точки в его сцену: RubiqOS — парк роботов, CERN — кампус и ускорители по данным OpenStreetMap, частный остров — макет острова, Москва-2050 — карта города по данным OpenStreetMap, авиазавод — территория завода и аэродром по данным OpenStreetMap, имя — контурный портрет;
+       на узких экранах эффект выключен */
+    function bind(el, kind) {
+      if (!el) return;
+      el.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch' && innerWidth >= 900) window.sphere.morph(1, kind); });
+      el.addEventListener('pointerleave', function () { window.sphere.morph(0, kind); });
+      el.addEventListener('click', function (ev) { if (window.sphere.debug && window.sphere.onPick && !ev.target.closest('button, a')) window.sphere.onPick(kind, el); });
+    }
+    bind(document.querySelector('.case.main'), 'robots');
+    var hs = document.querySelectorAll('.case h3');
+    for (var hi = 0; hi < hs.length; hi++) {
+      if (/CERN/.test(hs[hi].textContent)) bind(hs[hi].closest('.case'), 'cern');
+      if (/island/i.test(hs[hi].textContent)) bind(hs[hi].closest('.case'), 'island');
+      if (/Moscow/i.test(hs[hi].textContent)) bind(hs[hi].closest('.case'), 'moscow');
+      if (/Aircraft/i.test(hs[hi].textContent)) bind(hs[hi].closest('.case'), 'avia');
+    }
+    for (hi = 0; hi < hs.length; hi++) if (/Easyinn/i.test(hs[hi].textContent)) bind(hs[hi].closest('.case'), 'globe');
+    bind(document.querySelector('.me h1'), 'me');           /* наведение на имя собирает портрет */
+  })();
+</script>
+<script>
+  /* ——— Tune: /?tune (старые адреса ?lab и ?debug тоже работают) ———
+     Одна панель с переключателем:
+     «Базовая сцена» — параметры сферы из точек (размер, положение, число точек и т. д.);
+     «Изображения кейсов» — клик по проекту закрепляет его сцену, в панели настройки именно этой сцены.
+     Значения запоминаются в браузере и применяются только в режиме Tune. Кнопки копирования отдают строку
+     с названием — чтобы было понятно, чьи это параметры. */
+  (function () {
+    var S = window.sphere, nav = document.querySelector('.tabs'), on = /[?&](tune|lab|debug)\b/.test(location.search);
+    if (nav && on) {
+      var ls = nav.querySelectorAll('a');
+      for (var q = 0; q < ls.length; q++) { if (/tune/.test(ls[q].textContent)) ls[q].setAttribute('aria-current', 'page'); else ls[q].removeAttribute('aria-current'); }
+    }
+    if (!on || !S) return;
+    /* вход в Tune по паролю; в коде хранится только контрольная сумма, признак входа — до закрытия вкладки */
+    var okKey = 'tune-ok', opened = false;
+    try { opened = sessionStorage.getItem(okKey) === '1'; } catch (e) {}
+    if (!opened) {
+      var gate = document.createElement('form'); gate.className = 'dbg gatebox';
+      gate.innerHTML = '<div class="dbg-head"><b>Tune</b></div><label style="display:block"><span>Пароль</span><input type="password" id="tune-pw" autocomplete="off" style="display:block;width:100%;margin-top:6px;padding:7px 9px;border-radius:8px;border:1px solid rgba(243,238,232,.2);background:rgba(0,0,0,.3);color:inherit;font:inherit"></label><div class="dbg-foot"><button type="submit">открыть</button></div>';
+      gate.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var t = 'tune:' + gate.querySelector('#tune-pw').value, hv = 5381;
+        for (var gi = 0; gi < t.length; gi++) hv = ((hv << 5) + hv + t.charCodeAt(gi)) >>> 0;
+        if (hv === 3085557348) { try { sessionStorage.setItem(okKey, '1'); } catch (e) {} location.reload(); }
+        else { gate.querySelector('#tune-pw').value = ''; gate.querySelector('.dbg-head b').textContent = 'Tune — неверный пароль'; }
+      });
+      document.body.appendChild(gate);
+      return;
+    }
+    S.debug = true; document.body.classList.add('debug');
+
+    var BASE = [
+      ['size', 'Размер', .15, 1.8, .01], ['x', 'Позиция по X', -.3, 1.3, .01], ['y', 'Позиция по Y', -.3, 1.3, .01],
+      ['speed', 'Скорость', 0, 2.5, .01], ['count', 'Число точек', 300, 16000, 100], ['dot', 'Размер точки', .3, 3.5, .05],
+      ['alpha', 'Яркость', 0, 1.6, .01], ['breathe', '«Дыхание» формы', 0, 3, .05], ['accent', 'Акцентных точек, %', 0, 40, 1]
+    ];
+    var SCN = [['robots', 'RubiqOS'], ['island', 'Private island'], ['cern', 'CERN campus'], ['moscow', 'Moscow-2050'], ['avia', 'Aircraft plant'], ['spb', 'Saint Petersburg'], ['me', 'Portrait'], ['globe', 'Easyinn']];
+    var GROUPS = [
+      ['Положение и вид', [
+        ['scale', 'Размер', .3, 2.5, .01], ['x', 'Позиция по X', .2, 1.1, .005], ['y', 'Позиция по Y', .1, .9, .005],
+        ['tilt', 'Наклон (0 — сбоку, 1.5 — сверху)', 0, 1.5, .01], ['turn', 'Поворот', -3.14, 3.14, .01],
+        ['persp', 'Перспектива (0 — нет, 1 — обычная)', 0, 4, .05],
+        ['swing', 'Покачивание (0 — вращение)', 0, 1.5, .01], ['speed', 'Скорость', 0, .8, .01]]],
+      ['Точки', [
+        ['dot', 'Размер точек формы', .3, 3, .05], ['dotHalo', 'Размер точек облака', .3, 3, .05], ['bright', 'Яркость', 0, 3, .05], ['fade', 'Затухание яркости к краям (0 — нет)', 0, 1.5, .05]]],
+      ['Разброс', [
+        ['free', 'Свободные точки (остаются в сфере)', 0, .9, .01], ['halo', 'Точки в облаке вокруг формы', 0, .9, .01],
+        ['spread', 'Разлёт облака', 0, 1.5, .01], ['jitter', 'Размытие самой формы', 0, .3, .002]]],
+      ['Линии и акценты', [
+        ['edge', 'Прижатие точек к линиям', 0, 1, .01], ['accent', 'Яркость линий (берег, дороги)', 0, 3, .05],
+        ['accentDot', 'Размер точек линий', .3, 3, .05], ['marina', 'Яркость второго слоя линий (вода, тоннели)', 0, 3, .05], ['build', 'Яркость объёмов (здания, парки)', 0, 3, .05], ['rim', 'Выделение профиля модели', 0, 1.5, .01]]]
+    ];
+    var mode = 'base', cur = 'robots', pinned = null, rows = {}, brow = {}, tabs = {}, cases = {}, modes = {};
+    try { var sv = JSON.parse(localStorage.getItem('grad-debug-scenes-2')); if (sv) for (var a in sv) if (S.V[a]) for (var b in sv[a]) if (b in S.V[a] && isFinite(sv[a][b])) S.V[a][b] = +sv[a][b]; } catch (e) {}
+    /* положение сферы по Y хранится без сдвига от прокрутки. Раньше в память попадало уже сдвинутое значение, и с каждым заходом сфера
+       уезжала всё выше, пока не пропала с первого экрана — поэтому старая запись читается один раз и без Y, дальше живёт новая. */
+    function baseVal(k0) { return k0 === 'y' ? (S.labY != null ? S.labY : S.y0 != null ? S.y0 : S.P.y) : S.P[k0]; }
+    try { var sbRaw = localStorage.getItem('grad-lab-base-2'), sbOld = sbRaw == null, sb = JSON.parse(sbOld ? localStorage.getItem('grad-lab-base') : sbRaw); if (sb) { if (sbOld) delete sb.y; for (var k0 in sb) if (k0 in S.P && isFinite(sb[k0])) S.P[k0] = +sb[k0]; S.baseY = S.P.y; S.build(); } } catch (e) {}
+    try { mode = localStorage.getItem('grad-lab-mode') === 'cases' ? 'cases' : 'base'; } catch (e) {}
+
+    var box = document.createElement('div'); box.className = 'dbg';
+    box.innerHTML = '<div class="dbg-head"><b>Tune</b><span><button type="button" id="dbg-fold">свернуть</button></span></div>' +
+      '<div class="dbg-tabs" id="dbg-mode"></div>' +
+      '<div id="dbg-base"></div>' +
+      '<div id="dbg-cases"><div class="dbg-hint">Кликните по проекту или по кнопке ниже — сцена закрепится. Повторный клик отпускает.</div><div class="dbg-tabs" id="dbg-tabs"></div><div id="dbg-body"></div></div>' +
+      '<div class="dbg-foot"><button type="button" id="dbg-copy">скопировать</button><button type="button" id="dbg-all">скопировать всё</button><button type="button" id="dbg-reset">сброс</button></div>' +
+      '<textarea id="dbg-out" readonly aria-label="Текущие значения"></textarea>';
+    document.body.appendChild(box);
+    var body = box.querySelector('#dbg-body'), out = box.querySelector('#dbg-out'), tb = box.querySelector('#dbg-tabs');
+    var pb = box.querySelector('#dbg-base'), pc = box.querySelector('#dbg-cases'), mb = box.querySelector('#dbg-mode');
+
+    function fmt(v, step) { return step >= 1 ? String(Math.round(v)) : (+v).toFixed(step < .01 ? 3 : 2); }
+    function baseLine() { return 'Базовая сцена [sphere] — ' + BASE.map(function (c) { return c[0] + ': ' + fmt(baseVal(c[0]), c[4]); }).join(', '); }
+    function line(k) {
+      var name = '', parts = [];
+      SCN.forEach(function (q) { if (q[0] === k) name = q[1]; });
+      GROUPS.forEach(function (g) { g[1].forEach(function (c) { parts.push(c[0] + ': ' + fmt(S.V[k][c[0]], c[4])); }); });
+      return name + ' [' + k + '] — ' + parts.join(', ');
+    }
+    function show() {
+      modes.base.setAttribute('aria-pressed', mode === 'base'); modes.cases.setAttribute('aria-pressed', mode === 'cases');
+      pb.style.display = mode === 'base' ? '' : 'none'; pc.style.display = mode === 'cases' ? '' : 'none';
+      BASE.forEach(function (c) { brow[c[0]].input.value = baseVal(c[0]); brow[c[0]].val.textContent = fmt(baseVal(c[0]), c[4]); });
+      GROUPS.forEach(function (g) { g[1].forEach(function (c) { rows[c[0]].input.value = S.V[cur][c[0]]; rows[c[0]].val.textContent = fmt(S.V[cur][c[0]], c[4]); }); });
+      SCN.forEach(function (q) { tabs[q[0]].setAttribute('aria-pressed', mode === 'cases' && q[0] === cur); if (cases[q[0]]) cases[q[0]].classList.toggle('pinned', pinned === q[0]); });
+      out.value = mode === 'base' ? baseLine() : line(cur);
+      try {
+        localStorage.setItem('grad-debug-scenes-2', JSON.stringify(S.V));
+        var o = {}; BASE.forEach(function (c) { o[c[0]] = +fmt(baseVal(c[0]), c[4]); }); localStorage.setItem('grad-lab-base-2', JSON.stringify(o));
+        localStorage.setItem('grad-lab-mode', mode);
+      } catch (e) {}
+    }
+    function setMode(m) {
+      mode = m;
+      if (m === 'base' && pinned) { pinned = null; S.pin(null); }       /* в базовой сцене ничего не закреплено — видна сама сфера */
+      show();
+    }
+    function pick(k) {
+      if (pinned === k) { pinned = null; S.pin(null); } else {
+        pinned = k; cur = k;
+        var sl = document.querySelector('.slide[data-scene="' + k + '"]'); if (sl) window.scrollTo(0, sl.offsetTop);
+        S.pin(k);
+      }
+      mode = 'cases'; show();
+    }
+    S.onPick = function (k, el) { cases[k] = el; pick(k); };
+
+    [['base', 'Базовая сцена'], ['cases', 'Изображения кейсов']].forEach(function (m) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = m[1];
+      bt.addEventListener('click', function () { setMode(m[0]); });
+      mb.appendChild(bt); modes[m[0]] = bt;
+    });
+    function slider(parent, c, store, onInput) {
+      var label = document.createElement('label'), name = document.createElement('span'), input = document.createElement('input'), val = document.createElement('output');
+      name.textContent = c[1]; input.type = 'range'; input.min = c[2]; input.max = c[3]; input.step = c[4];
+      input.addEventListener('input', function () { onInput(+input.value); S.redraw(); show(); });
+      label.append(name, val, input); parent.appendChild(label);
+      store[c[0]] = { input: input, val: val };
+    }
+    BASE.forEach(function (c) {
+      slider(pb, c, brow, function (v) {
+        S.P[c[0]] = v;
+        if (c[0] === 'y') { S.baseY = v; S.labY = v; }
+        if (c[0] === 'count' || c[0] === 'accent') S.build();
+      });
+    });
+    SCN.forEach(function (q) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = q[1];
+      bt.addEventListener('click', function () { if (pinned !== q[0]) pinned = null; pick(q[0]); });
+      tb.appendChild(bt); tabs[q[0]] = bt;
+    });
+    var hs = document.querySelectorAll('.case h3');
+    for (var i = 0; i < hs.length; i++) {
+      var t = hs[i].textContent, el = hs[i].closest('.case'), k = /RubiqOS/.test(t) ? 'robots' : /CERN/.test(t) ? 'cern' : /island/i.test(t) ? 'island' : /Moscow/i.test(t) ? 'moscow' : /Aircraft/i.test(t) ? 'avia' : /Easyinn/i.test(t) ? 'globe' : null;
+      if (k) { cases[k] = el; el.classList.add('pick'); }
+    }
+    var nm = document.querySelector('.me h1'); if (nm) { cases.me = nm; nm.classList.add('pick'); nm.style.cursor = 'pointer'; }
+    GROUPS.forEach(function (g) {
+      var h = document.createElement('h4'); h.textContent = g[0]; body.appendChild(h);
+      g[1].forEach(function (c) { slider(body, c, rows, function (v) { S.V[cur][c[0]] = v; }); });
+    });
+    function copy(text, bt, label) {
+      out.value = text; out.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { bt.textContent = 'скопировано'; }, function () { try { document.execCommand('copy'); bt.textContent = 'скопировано'; } catch (e) { bt.textContent = 'выделите текст ниже'; } });
+      setTimeout(function () { bt.textContent = label; }, 1600);
+    }
+    box.querySelector('#dbg-copy').addEventListener('click', function () { copy(mode === 'base' ? baseLine() : line(cur), this, 'скопировать'); });
+    box.querySelector('#dbg-all').addEventListener('click', function () { copy([baseLine()].concat(SCN.map(function (q) { return line(q[0]); })).join('\n'), this, 'скопировать всё'); });
+    box.querySelector('#dbg-reset').addEventListener('click', function () {
+      if (mode === 'base') { S.reset(); S.baseY = S.y0 = S.P.y; S.labY = null; } else for (var p in S.DEF[cur]) S.V[cur][p] = S.DEF[cur][p];
+      S.redraw(); show();
+    });
+    box.querySelector('#dbg-fold').addEventListener('click', function () { this.textContent = box.classList.toggle('folded') ? 'развернуть' : 'свернуть'; });
+    show();
+  })();
+</script>
+<script>
+  /* параллакс при прокрутке: сфера слегка смещается вверх (градиент неподвижен) */
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var g = document.querySelector(".grad"), base = null, raf = 0;
+    function apply() {
+      raf = 0;
+      var y = window.scrollY || 0;
+      var sp = window.sphere;
+      if (sp && sp.P) {
+        if (sp.baseY != null) { base = sp.baseY; sp.baseY = null; }   /* положение задали бегунком в lab */
+        if (base === null) base = sp.P.y;
+        sp.y0 = base;                                                 /* положение без сдвига от прокрутки — его и запоминает Tune */
+        sp.P.y = base - y / Math.max(1, innerHeight) * .06;
+      }
+    }
+    addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+    addEventListener("resize", function () { if (!raf) raf = requestAnimationFrame(apply); });
+    apply();
+  })();
+</script>
+<script>
+  /* ——— scroll: какой шаг занимает экран, та сцена и собирается; у шагов без своей сцены остаётся сфера.
+     Справа — точки по числу шагов. Текущий шаг пишется в адрес (#island и т. п.). ——— */
+  (function () {
+    var S = window.sphere, slides = document.querySelectorAll('.slide'), dots = document.createElement('nav'), links = [], cur = -1;
+    dots.className = 'dots'; dots.setAttribute('aria-label', 'Pages');
+    for (var i = 0; i < slides.length; i++) {
+      var a = document.createElement('a'), t = document.createElement('span');
+      a.href = '#' + slides[i].id; t.textContent = slides[i].getAttribute('data-name') || ''; a.setAttribute('aria-label', t.textContent);
+      a.appendChild(t); dots.appendChild(a); links.push(a);
+    }
+    document.body.appendChild(dots);
+    function show(i) {
+      if (i === cur || i < 0) return;
+      cur = i;
+      for (var k = 0; k < links.length; k++) { if (k === i) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); }
+      var pg = slides[i].querySelector('.pg');      /* телефон: центр сцены — середина свободного места над текстом */
+      if (S && pg) S.my = innerWidth < 720 ? Math.max(.14, Math.min(.4, (50 + pg.offsetTop) / 2 / Math.max(1, innerHeight))) : 0;
+      if (S && S.pin) S.pin(slides[i].getAttribute('data-scene') || null);
+      if (S && S.preload) for (var nb = -1; nb <= 2; nb++) if (nb && slides[i + nb]) S.preload(slides[i + nb].getAttribute('data-scene'));   /* соседние страницы: сцены подгружаются заранее */
+      try { history.replaceState(null, '', i === 0 ? location.pathname + location.search : '#' + slides[i].id); } catch (e) {}
+    }
+    /* шаг определяется по положению прокрутки с опережением: как только экран сдвинулся на пятую часть
+       в сторону соседней страницы, её сцена уже начинает собираться — к остановке текст и точки приходят вместе */
+    var lastY = window.scrollY || 0, raf = 0;
+    function check() {
+      raf = 0;
+      var y = window.scrollY || 0, h = Math.max(1, innerHeight), p = y / h, dir = y > lastY ? 1 : y < lastY ? -1 : 0;
+      lastY = y;
+      var idx = dir > 0 ? Math.floor(p + .8) : dir < 0 ? Math.ceil(p - .8) : Math.round(p);
+      show(Math.max(0, Math.min(slides.length - 1, idx)));
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+    addEventListener('resize', check);
+    /* открытие по ссылке с #проектом: сразу встаём на его страницу */
+    var start = 0, hid = location.hash.slice(1);
+    for (var h0 = 0; h0 < slides.length; h0++) if (slides[h0].id === hid) start = h0;
+    if (start) { var sb = document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, slides[start].offsetTop); document.documentElement.style.scrollBehavior = sb; lastY = window.scrollY || 0; }
+    else start = Math.max(0, Math.min(slides.length - 1, Math.round((window.scrollY || 0) / Math.max(1, innerHeight))));
+    show(start);
+  })();
+</script>
+</body>
+</html>
